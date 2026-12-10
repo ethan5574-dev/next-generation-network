@@ -1,17 +1,21 @@
 const pptxgen = require("pptxgenjs");
+const path = require("path");
 const { applyTheme } = require("/Users/ringotran/.claude/skills/synced/1df9ee70-c027-439c-a05f-38f8b4d06516_201a34e5-87de-487b-b6d6-d99ffd9fac52/pptx/scripts/apply_theme.js");
 
+// Màu & bố cục theo mẫu Beamer HUST (AppliedStatistics/applied-statistical/main.pdf)
+const NAVY = "003366", RED = "CE1527";
 const THEME = {
-  name: "Leo Orbit",
-  headFontFace: "Cambria",
+  name: "HUST Navy",
+  headFontFace: "Arial",
   bodyFontFace: "Calibri",
   colors: {
-    dk1: "1A1F2B", lt1: "FFFFFF", dk2: "0E1E3D", lt2: "EEF2F8",
-    accent1: "0E1E3D", accent2: "F2A33A", accent3: "2E7DAF", accent4: "6B7A90",
+    dk1: "231F20", lt1: "FFFFFF", dk2: NAVY, lt2: "EDF0F4",
+    accent1: NAVY, accent2: RED, accent3: "2E7DAF", accent4: "6B7A90",
     accent5: "C9D6EA", accent6: "D9534F", hlink: "2E7DAF", folHlink: "6B7A90",
   },
 };
 const HEX = THEME.colors;
+const ASSET = (f) => path.join(__dirname, "assets", f);
 
 const pres = new pptxgen();
 pres.layout = "LAYOUT_WIDE"; // 13.33 x 7.5
@@ -20,31 +24,89 @@ pres.theme = { headFontFace: THEME.headFontFace, bodyFontFace: THEME.bodyFontFac
 const C = pres.SchemeColor;
 
 // Layouts
+const ftxt = (text, x, w, align) => ({ text: { text, options: { x, y: 7.05, w, h: 0.3, fontSize: 10, bold: true, color: NAVY, align, valign: "middle", margin: 0 } } });
+const FOOTER = [
+  { image: { x: 10.9, y: 4.55, w: 1.72, h: 1.88, path: ASSET("pattern.png") } },
+  { rect: { x: 0.867, y: 6.99, w: 12.12, h: 0.02, fill: { color: RED }, line: { color: RED, width: 0 } } },
+  { image: { x: 0.347, y: 6.735, w: 0.348, h: 0.523, path: ASSET("logo_footer.png") } },
+  ftxt("Next Generation Network", 0.867, 4.0, "left"),
+  ftxt("Giải pháp kỹ thuật Amazon Leo", 4.4, 4.5, "center"),
+  ftxt("12/2026", 10.9, 1.2, "right"),
+];
+const SLIDENUM = { x: 12.3, y: 7.05, w: 0.69, h: 0.3, fontSize: 10, bold: true, color: NAVY, align: "right", valign: "middle" };
+const titlePh = (y, h) => ({ placeholder: { options: { name: "title", type: "title", x: 0.37, y, w: 12.6, h, fontSize: 24, bold: true, color: C.background1, valign: "middle", align: "left", margin: 0 }, text: "" } });
 pres.defineSlideMaster({
   title: "CONTENT",
   background: { color: HEX.lt1 },
   objects: [
-    { placeholder: { options: { name: "title", type: "title", x: 0.6, y: 0.35, w: 12.1, h: 0.85, fontSize: 30, bold: true, color: C.text2, valign: "middle", margin: 0 }, text: "" } },
+    { rect: { x: 0, y: 0.435, w: 13.333, h: 0.809, fill: { color: NAVY }, line: { color: NAVY, width: 0 } } },
+    { rect: { x: 0, y: 1.305, w: 13.333, h: 0.056, fill: { color: RED }, line: { color: RED, width: 0 } } },
+    titlePh(0.435, 0.809),
+    ...FOOTER,
   ],
-  slideNumber: { x: 12.3, y: 7.0, w: 0.6, h: 0.3, fontSize: 10, color: C.accent4, align: "right" },
+  slideNumber: SLIDENUM,
 });
 pres.defineSlideMaster({
-  title: "DARK",
-  background: { color: HEX.dk2 },
+  title: "AGENDA",
+  background: { color: HEX.lt1 },
   objects: [
-    { placeholder: { options: { name: "title", type: "title", x: 0.8, y: 2.2, w: 11.7, h: 1.6, fontSize: 40, bold: true, color: C.background1, valign: "bottom", align: "left", margin: 0 }, text: "" } },
+    { rect: { x: 0, y: 0, w: 13.333, h: 0.811, fill: { color: NAVY }, line: { color: NAVY, width: 0 } } },
+    { rect: { x: 0, y: 0.87, w: 13.333, h: 0.056, fill: { color: RED }, line: { color: RED, width: 0 } } },
+    titlePh(0, 0.811),
+    ...FOOTER,
+  ],
+  slideNumber: SLIDENUM,
+});
+pres.defineSlideMaster({
+  title: "TITLE",
+  background: { path: ASSET("title_bg.png") },
+  objects: [
+    { image: { x: 0.423, y: 0.362, w: 0.556, h: 0.834, path: ASSET("logo_hust.png") } },
+    { text: { text: "ĐẠI HỌC BÁCH KHOA HÀ NỘI", options: { x: 1.25, y: 0.56, w: 3.2, h: 0.32, fontSize: 14, bold: true, color: HEX.dk1, fontFace: "Arial", margin: 0, valign: "middle" } } },
+    { text: { text: "HANOI UNIVERSITY OF SCIENCE AND TECHNOLOGY", options: { x: 1.25, y: 0.86, w: 3.2, h: 0.2, fontSize: 7.5, color: HEX.dk1, fontFace: "Arial", margin: 0, valign: "middle" } } },
+    { image: { x: 4.6, y: 0.575, w: 1.393, h: 0.35, path: ASSET("logo_soict.png") } },
+    { placeholder: { options: { name: "title", type: "title", x: 0.42, y: 3.0, w: 10.8, h: 0.75, fontSize: 30, bold: true, color: C.text2, valign: "middle", align: "left", margin: 0 }, text: "" } },
   ],
 });
 
-const SRC = (s, txt) => s.addText(txt, { x: 0.6, y: 6.95, w: 11.5, h: 0.35, fontSize: 10, italic: true, color: C.accent4, margin: 0, isTextBox: true, objectName: "source" });
+// Thanh điều hướng 5 phần (giống mẫu): tab hiện tại tô navy
+const TABS = ["Vệ tinh & triển khai", "Liên kết giữa vệ tinh", "Vệ tinh – mặt đất", "Thiết bị mặt đất", "Đánh giá & hạn chế"];
+const W_TAB = 13.333 / TABS.length;
+// Dời & co nội dung cũ (thiết kế cho vùng y 1,3–6,8) vào vùng dưới thanh tiêu đề mới
+const remap = (s, map) => {
+  for (const m of ["addText", "addShape", "addChart", "addTable", "addImage"]) {
+    const orig = s[m].bind(s);
+    s[m] = (...a) => { const o = a[a.length - 1]; if (o && typeof o.y === "number") map(o); return orig(...a); };
+  }
+  return s;
+};
+const K = 0.91;
+const content = (sectionTitle, tab) => {
+  const s = pres.addSlide({ masterName: "CONTENT", sectionTitle });
+  TABS.forEach((t, i) => s.addText(t, { x: i * W_TAB, y: 0, w: W_TAB, h: 0.435, align: "center", valign: "middle", margin: 0, fontSize: 12, bold: i === tab,
+    color: i === tab ? "FFFFFF" : HEX.dk1, fill: { color: i === tab ? NAVY : "FFFFFF" } }));
+  return remap(s, (o) => {
+    if (o.objectName === "source") { o.y = 6.62; o.h = 0.3; return; }
+    if (o.y < 1.2) return;
+    o.y = 1.5 + (o.y - 1.3) * K;
+    if (o.h) o.h *= K;
+    if (o.rowH) o.rowH *= K;
+  });
+};
+const agendaSlide = (sectionTitle) => remap(pres.addSlide({ masterName: "AGENDA", sectionTitle }), (o) => {
+  if (o.objectName === "source") { o.y = 6.62; o.h = 0.3; return; }
+  if (o.y >= 1.0) o.y -= 0.25;
+});
+
+const SRC = (s, txt) => s.addText(txt, { x: 0.867, y: 6.95, w: 11.3, h: 0.35, fontSize: 10, italic: true, color: C.accent4, margin: 0, isTextBox: true, objectName: "source" });
 const card = (s, x, y, w, h, fill = C.background2) => s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y, w, h, fill: { color: fill }, line: { color: fill }, rectRadius: 0.08 });
 const txt = (s, t, o) => s.addText(t, { isTextBox: true, margin: 0, color: C.text1, fontSize: 15, valign: "top", ...o });
 const circleNum = (s, n, x, y, d = 0.5) => {
-  s.addShape(pres.shapes.OVAL, { x, y, w: d, h: d, fill: { color: C.accent2 }, line: { color: C.accent2 } });
-  s.addText(String(n), { x, y, w: d, h: d, align: "center", valign: "middle", bold: true, fontSize: 16, color: C.text2, margin: 0, isTextBox: true });
+  s.addShape(pres.shapes.RECTANGLE, { x, y, w: d, h: d, fill: { color: NAVY }, line: { color: NAVY } });
+  s.addText(String(n), { x, y, w: d, h: d, align: "center", valign: "middle", bold: true, fontSize: 16, color: C.background1, margin: 0, isTextBox: true });
 };
 const stat = (s, big, label, x, y, w, color = C.text2) => {
-  txt(s, big, { x, y, w, h: 0.75, fontSize: 34, bold: true, color, fontFace: "Cambria", valign: "bottom" });
+  txt(s, big, { x, y, w, h: 0.75, fontSize: 34, bold: true, color, fontFace: THEME.headFontFace, valign: "bottom" });
   txt(s, label, { x, y: y + 0.8, w, h: 0.6, fontSize: 13, color: C.accent4 });
 };
 const bullets = (items, size = 15) => items.map((t, i) => ({ text: t, options: { bullet: { indent: 16 }, breakLine: i < items.length - 1, paraSpaceAfter: 6, fontSize: size } }));
@@ -57,18 +119,16 @@ const head = (cells) => cells.map((t) => ({ text: t, options: { bold: true, colo
 
 // ---- 1. Title
 pres.addSection({ title: "Mở đầu" });
-let s = pres.addSlide({ masterName: "DARK", sectionTitle: "Mở đầu" });
-s.addText("Giải pháp kỹ thuật của hệ thống Amazon Leo", { placeholder: "title" });
-txt(s, "Mạng băng rộng vệ tinh quỹ đạo thấp (tên cũ: Project Kuiper)", { x: 0.8, y: 3.95, w: 11, h: 0.5, fontSize: 20, color: C.accent2 });
-txt(s, "Học phần: Mạng thế hệ mới (Next Generation Network)\nHọc viên: ................................        Giảng viên: ................................", { x: 0.8, y: 5.4, w: 11, h: 0.9, fontSize: 15, color: C.accent5 });
-// orbit motif
-s.addShape(pres.shapes.OVAL, { x: 10.4, y: 0.35, w: 2.3, h: 2.3, fill: { color: HEX.dk2 }, line: { color: HEX.accent5, width: 1, dashType: "dash" } });
-s.addShape(pres.shapes.OVAL, { x: 11.15, y: 1.1, w: 0.8, h: 0.8, fill: { color: HEX.accent3 }, line: { color: HEX.accent3 } });
-s.addShape(pres.shapes.OVAL, { x: 12.48, y: 0.85, w: 0.24, h: 0.24, fill: { color: HEX.accent2 }, line: { color: HEX.accent2 } });
+let s = pres.addSlide({ masterName: "TITLE", sectionTitle: "Mở đầu" });
+txt(s, "MẠNG THẾ HỆ MỚI – NEXT GENERATION NETWORK", { x: 0.42, y: 2.45, w: 10.8, h: 0.5, fontSize: 20, bold: true, color: NAVY, fontFace: THEME.headFontFace, valign: "middle" });
+s.addText("GIẢI PHÁP KỸ THUẬT CỦA HỆ THỐNG AMAZON LEO", { placeholder: "title" });
+txt(s, "Mạng băng rộng vệ tinh quỹ đạo thấp (tên cũ: Project Kuiper)", { x: 0.42, y: 3.75, w: 10.8, h: 0.45, fontSize: 19, color: HEX.dk1, valign: "middle" });
+txt(s, "Học viên: ................................", { x: 0.42, y: 4.35, w: 10.8, h: 0.42, fontSize: 19, bold: true, color: RED, valign: "middle" });
+txt(s, "Giảng viên: ................................   ·   Hà Nội, tháng 12 năm 2026", { x: 0.42, y: 4.8, w: 10.8, h: 0.36, fontSize: 15, color: "5A5758", valign: "middle" });
 s.addNotes("Giới thiệu đề tài. Tên Amazon Leo được dùng từ 13/11/2025 thay cho Project Kuiper – nguồn [5] (aboutamazon.com, bài 'Everything you need to know about Amazon Leo', câu đầu bài).");
 
 // ---- 2. Agenda
-s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Mở đầu" });
+s = agendaSlide("Mở đầu");
 s.addText("Nội dung trình bày", { placeholder: "title" });
 const agenda = [
   ["Vệ tinh & thông số triển khai", "Chòm sao, tần số, độ cao, chuyển động, năng lượng, vận hành, tuổi thọ, mô hình triển khai"],
@@ -88,7 +148,7 @@ s.addNotes("Bố cục theo đúng 5 yêu cầu của đề tài. Mọi số li�
 
 // ---- 3. Overview / architecture
 pres.addSection({ title: "Vệ tinh & triển khai" });
-s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Vệ tinh & triển khai" });
+s = content("Vệ tinh & triển khai", 0);
 s.addText("Kiến trúc tổng thể: ba phân đoạn tích hợp", { placeholder: "title" });
 const seg = [
   ["Không gian", "~3.232 vệ tinh LEO 590–630 km, liên kết laser tạo mạng mesh"],
@@ -98,7 +158,7 @@ const seg = [
 seg.forEach((g, i) => {
   const x = 0.6 + i * 4.1;
   card(s, x, 1.5, 3.7, 2.2, i === 0 ? C.text2 : C.background2);
-  txt(s, g[0], { x: x + 0.25, y: 1.7, w: 3.2, h: 0.5, fontSize: 20, bold: true, color: i === 0 ? C.accent2 : C.text2 });
+  txt(s, g[0], { x: x + 0.25, y: 1.7, w: 3.2, h: 0.5, fontSize: 20, bold: true, color: i === 0 ? C.background1 : C.text2 });
   txt(s, g[1], { x: x + 0.25, y: 2.3, w: 3.2, h: 1.3, fontSize: 15, color: i === 0 ? C.background1 : C.text1 });
 });
 // flow
@@ -115,7 +175,7 @@ SRC(s, "Nguồn: [5] mục ba thành phần; [7] thử nghiệm end-to-end; [1] 
 s.addNotes("Ba thành phần: nguồn [5]. Hồ sơ FCC còn liệt kê SDN, trung tâm vận hành, trạm TT&C: [1] đoạn 4 trang 2. Luồng AWS → gateway Texas → vệ tinh → terminal: [7] (Protoflight, 16/11/2023).");
 
 // ---- 4. Constellation
-s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Vệ tinh & triển khai" });
+s = content("Vệ tinh & triển khai", 0);
 s.addText("Chòm sao Gen1: 3.232 vệ tinh trên 4 lớp quỹ đạo", { placeholder: "title" });
 s.addTable([
   head(["Lớp", "Độ cao", "Độ nghiêng", "Mặt phẳng × VT", "Số VT"]),
@@ -133,7 +193,7 @@ SRC(s, "Nguồn: [3] DA 24-224 đ.4 tr.2; [1] FCC 20-102 đ.4–5, cth.3, cth.5�
 s.addNotes("Bảng lớp quỹ đạo: [3] đoạn 4 trang 2 ('seven hundred eighty-two satellites at 590 km altitude and 33 degrees inclination...'). Cấu hình 2020: [1] chú thích 3 trang 2. 56°N–56°S: [1] đoạn 4; Alaska: [1] chú thích 5. 578 vệ tinh, 5 pha: [1] đoạn 5. Gen2/Polar: [4] chú thích 8.");
 
 // ---- 5. Frequencies
-s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Vệ tinh & triển khai" });
+s = content("Vệ tinh & triển khai", 0);
 s.addText("Tần số: băng Ka (17,7–30 GHz), bổ sung băng V", { placeholder: "title" });
 s.addTable([
   head(["Liên kết", "Xuống (vũ trụ → Trái Đất)", "Lên (Trái Đất → vũ trụ)"]),
@@ -155,7 +215,7 @@ SRC(s, "Nguồn: [1] FCC 20-102 đ.2 tr.1, cth.7 tr.2, đ.13–17 tr.4–5; [4] 
 s.addNotes("Danh sách băng tần chi tiết theo loại liên kết: [1] chú thích 7 trang 2 (customer links / gateway links / TT&C). FSS và MSS: [1] đoạn 2 trang 1. Băng V: [4] chú thích 7. 2,5 GHz mỗi chiều: [14] slide 8 (bảng Amazon). Bảng trên slide đã gộp các đoạn liền kề; bảng đầy đủ ở báo cáo Bảng 2.2.");
 
 // ---- 6. Motion, energy, ops, lifetime
-s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Vệ tinh & triển khai" });
+s = content("Vệ tinh & triển khai", 0);
 s.addText("Chuyển động, năng lượng, vận hành và tuổi thọ", { placeholder: "title" });
 stat(s, "96,5–97,3 phút", "Chu kỳ quỹ đạo ở 590–630 km (tự tính, Kepler III)", 0.6, 1.3, 3.9);
 stat(s, "≈ 7,5 km/s", "Vận tốc quỹ đạo (tự tính); giữ độ cao ±9 km", 4.7, 1.3, 3.9);
@@ -184,7 +244,7 @@ SRC(s, "Nguồn: [3] đ.4 (độ cao); [11] (±9 km, Hall, Whipple); [7] (pin m�
 s.addNotes("Chu kỳ và vận tốc là tính toán của học viên: T = 2π√(a³/μ), v = √(μ/a), μ = 398600 km³/s², R = 6378 km, h từ [3]. ±9 km, động cơ Hall, tấm chắn Whipple: [11]. Pin mặt trời & tỷ lệ 100%: [7]. 1 Tbps/vệ tinh: [8]. 7 năm: [2] đoạn 9 trang 3 ('targeted mission lifetime of seven years'). 350 km, 400 km ISS: [2] đoạn 21 trang 7. 355 ngày: [1] đoạn 31 trang 9. Hạ quỹ đạo nguyên mẫu: [12].");
 
 // ---- 7. Deployment chart
-s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Vệ tinh & triển khai" });
+s = content("Vệ tinh & triển khai", 0);
 s.addText("Mô hình triển khai: 396 vệ tinh sau 14 lần phóng", { placeholder: "title" });
 const missions = ["KA-01", "KA-02", "KF-01", "KF-02", "KA-03", "KF-03", "LA-04", "LE-01", "LA-05", "LA-06", "LE-02", "LA-07", "LE-03", "LA-08"];
 const cum = [27, 54, 78, 102, 129, 153, 180, 212, 241, 270, 302, 331, 367, 396];
@@ -204,7 +264,7 @@ s.addNotes("Số vệ tinh mỗi lần phóng: [13] trang Mission updates (danh 
 
 // ---- 8. OISL
 pres.addSection({ title: "Giao tiếp" });
-s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Giao tiếp" });
+s = content("Giao tiếp", 1);
 s.addText("Giao tiếp giữa vệ tinh: mạng mesh laser OISL", { placeholder: "title" });
 stat(s, "100 Gbps", "Tốc độ đã đạt trên quỹ đạo (11/2023)", 0.6, 1.3, 3.0, C.accent3);
 stat(s, "~1.000 km", "Khoảng cách duy trì liên kết khi thử", 3.7, 1.3, 3.0);
@@ -229,7 +289,7 @@ SRC(s, "Nguồn: [6] Amazon OISL 14/12/2023; [10] (vùng không có gateway); [1
 s.addNotes("Mọi số liệu OISL lấy từ [6]: '100 Gbps links over a distance of nearly 621 miles (1,000 kilometers)', 'distances of up to 1,616 miles (2,600 km)', 'speeds of up to 15,534 miles per hour (25,000 km per hour)', 'approximately 30% faster'. Biểu đồ: [14] slide 11–12 (41,4 vs 53,4 Tbps).");
 
 // ---- 9. Ground link
-s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Giao tiếp" });
+s = content("Giao tiếp", 2);
 s.addText("Giao tiếp vệ tinh – mặt đất", { placeholder: "title" });
 stat(s, "35°", "Góc ngẩng tối thiểu (Starlink/OneWeb: 25°)", 0.6, 1.3, 3.0, C.accent3);
 stat(s, "> 300", "Trạm gateway đang xây dựng toàn cầu", 3.7, 1.3, 3.0);
@@ -251,7 +311,7 @@ SRC(s, "Nguồn: [14] tr.5–8; [10]; [15] tr.5; [1] cth.7 tr.2; [5]; [9]. Trễ
 s.addNotes("Góc ngẩng 35° và 2 ăng-ten gateway: [14] slide 8 (bảng Amazon). >300 gateway: [10]. RTT 30–50 ms: [15] trang 5. Trễ 2,0–3,4 ms: học viên tự tính d = √((R+h)² − R²cos²ε) − R·sinε, chia cho c. Gateway/TT&C/mạng toàn cầu: [5]. Direct to AWS: [9].");
 
 // ---- 10. Motion issues
-s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Giao tiếp" });
+s = content("Giao tiếp", 2);
 s.addText("Vấn đề khi vệ tinh chuyển động và cách giải quyết", { placeholder: "title" });
 const issues = [
   ["Handover định kỳ", "Vệ tinh chỉ ở trên 35° khoảng 3,5 phút mỗi lượt (tự tính); nguyên mẫu: cửa sổ 30–120 s", "Ăng-ten mảng pha lái chùm điện tử, không bộ phận chuyển động; hand-off giữa vệ tinh cả khi bay 933 km/h"],
@@ -272,7 +332,7 @@ s.addNotes("Handover định kỳ: suy ra từ thời gian lượt bay ~3,5 phú
 
 // ---- 11. Terminals
 pres.addSection({ title: "Thiết bị mặt đất" });
-s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Thiết bị mặt đất" });
+s = content("Thiết bị mặt đất", 3);
 s.addText("Thiết bị thu phát mặt đất", { placeholder: "title" });
 const terms = [
   ["Leo Nano", "7 × 7 inch", "100 Mbps", "xuống", 0.5],
@@ -286,7 +346,7 @@ terms.forEach((t, i) => {
   const sq = t[4];
   s.addShape(pres.shapes.RECTANGLE, { x: x + (2.85 - sq) / 2, y: 1.6 + (1.6 - sq * (i >= 2 ? 0.62 : 1)) / 2, w: sq, h: sq * (i >= 2 ? 0.62 : 1), fill: { color: C.text2 }, line: { color: HEX.accent5, width: 1 } });
   txt(s, t[0], { x: x + 0.2, y: 3.3, w: 2.45, h: 0.45, fontSize: 18, bold: true, color: C.text2, align: "center" });
-  txt(s, t[2], { x: x + 0.2, y: 3.75, w: 2.45, h: 0.5, fontSize: 24, bold: true, color: C.accent3, align: "center", fontFace: "Cambria" });
+  txt(s, t[2], { x: x + 0.2, y: 3.75, w: 2.45, h: 0.5, fontSize: 24, bold: true, color: C.accent3, align: "center", fontFace: THEME.headFontFace });
   txt(s, t[3] + "\n" + t[1], { x: x + 0.2, y: 4.25, w: 2.45, h: 0.7, fontSize: 12, color: C.accent4, align: "center" });
 });
 s.addText(bullets([
@@ -299,7 +359,7 @@ s.addNotes("Nano 7×7 inch 100 Mbps, Pro 11×11 inch 400 Mbps, Ultra 1 Gbps xu�
 
 // ---- 12. Quality
 pres.addSection({ title: "Đánh giá" });
-s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Đánh giá" });
+s = content("Đánh giá", 4);
 s.addText("Đánh giá chất lượng qua mô phỏng dung lượng", { placeholder: "title" });
 s.addChart(pres.charts.BAR, [{ name: "Tbps", labels: ["Amazon (ISL)", "Amazon (không ISL)", "SpaceX (ISL)", "OneWeb (ISL)", "Telesat (ISL)"], values: [53.4, 41.4, 27.2, 30.3, 25.4] }], {
   x: 0.6, y: 1.35, w: 7.3, h: 5.4, barDir: "bar", chartColors: [HEX.accent4], invertedColors: [HEX.accent4],
@@ -316,7 +376,7 @@ SRC(s, "Nguồn: [14] Pachler et al. tr.11–13 (cấu hình 3.236 VT năm 2020;
 s.addNotes("Biểu đồ: [14] slide 12 (bảng Final constellation). OneWeb 30,3 Tbps có ISL 20 Gbps. Hơn 4.000 ăng-ten gateway: [14] slide 13 Conclusions. Mức sử dụng 25,2% (không ISL) – 32,5% (ISL): [14] slide 12. 100% thành công: [7].");
 
 // ---- 13. Limitations
-s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Đánh giá" });
+s = content("Đánh giá", 4);
 s.addText("Hạn chế và vấn đề tồn tại", { placeholder: "title" });
 const lim = [
   ["Chậm tiến độ", "396 VT so với 1.616 VT yêu cầu; 1/2026 xin gia hạn 24 tháng"],
@@ -338,8 +398,8 @@ s.addNotes("Đơn xin gia hạn 30/1/2026, 180 VT lúc nộp, dự kiến 700 VT
 
 // ---- 14. Conclusion
 pres.addSection({ title: "Kết luận" });
-s = pres.addSlide({ masterName: "DARK", sectionTitle: "Kết luận" });
-txt(s, "Kết luận", { x: 0.8, y: 0.5, w: 11.7, h: 0.9, fontSize: 36, bold: true, color: C.background1, fontFace: "Cambria", valign: "middle" });
+s = agendaSlide("Kết luận");
+s.addText("Kết luận", { placeholder: "title" });
 const concl = [
   ["Công nghệ", "Tích hợp dọc: vệ tinh + laser 100 Gbps + chip Prometheus + mảng pha song công + AWS"],
   ["Vận hành bền vững", "Tuổi thọ 7 năm, cơ động chủ động, rời quỹ đạo ≤ 1 năm (đã kiểm chứng)"],
@@ -349,14 +409,14 @@ const concl = [
 concl.forEach((c, i) => {
   const y = 1.8 + i * 1.15;
   circleNum(s, i + 1, 0.8, y + 0.15, 0.5);
-  txt(s, c[0], { x: 1.55, y, w: 3.3, h: 0.8, fontSize: 19, bold: true, color: C.accent2, valign: "middle" });
-  txt(s, c[1], { x: 4.9, y, w: 7.8, h: 0.8, fontSize: 16, color: C.background1, valign: "middle" });
+  txt(s, c[0], { x: 1.55, y, w: 3.3, h: 0.8, fontSize: 19, bold: true, color: C.text2, valign: "middle" });
+  txt(s, c[1], { x: 4.9, y, w: 7.8, h: 0.8, fontSize: 16, color: C.text1, valign: "middle" });
 });
-txt(s, "Nguồn: tổng hợp từ [1]–[16] như các slide trước", { x: 0.8, y: 6.75, w: 11, h: 0.35, fontSize: 10, italic: true, color: C.accent5 });
+SRC(s, "Nguồn: tổng hợp từ [1]–[16] như các slide trước");
 s.addNotes("Mỗi ý trong kết luận đã có nguồn ở các slide trước: laser [6], Prometheus [8], Ultra [9], AWS [9]; 7 năm [2] đ.9; ≤ 1 năm [11], [12]; 396 [13], 1.616 [4] đ.3.");
 
 // ---- 15. References
-s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Kết luận" });
+s = agendaSlide("Kết luận");
 s.addText("Tài liệu tham khảo", { placeholder: "title" });
 const refs = [
   "[1] FCC 20-102, Kuiper Order and Authorization, 30/7/2020 – docs.fcc.gov/public/attachments/FCC-20-102A1.pdf",
