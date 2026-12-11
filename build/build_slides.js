@@ -123,11 +123,12 @@ const head = (cells) => cells.map((t) => ({ text: t, options: { bold: true, colo
 // ---- 1. Title
 pres.addSection({ title: "Mở đầu" });
 let s = pres.addSlide({ masterName: "TITLE", sectionTitle: "Mở đầu" });
-txt(s, "MẠNG THẾ HỆ MỚI – NEXT GENERATION NETWORK", { x: 0.42, y: 2.45, w: 10.8, h: 0.5, fontSize: 20, bold: true, color: NAVY, fontFace: THEME.headFontFace, valign: "middle" });
+txt(s, "MẠNG THẾ HỆ SAU (IT4922)", { x: 0.42, y: 2.45, w: 10.8, h: 0.5, fontSize: 20, bold: true, color: NAVY, fontFace: THEME.headFontFace, valign: "middle" });
 s.addText("GIẢI PHÁP KỸ THUẬT CỦA HỆ THỐNG AMAZON LEO", { placeholder: "title" });
-txt(s, "Mạng băng rộng vệ tinh quỹ đạo thấp (tên cũ: Project Kuiper)", { x: 0.42, y: 3.75, w: 10.8, h: 0.45, fontSize: 19, color: HEX.dk1, valign: "middle" });
-txt(s, "Học viên: Trần Văn Hậu", { x: 0.42, y: 4.35, w: 10.8, h: 0.42, fontSize: 19, bold: true, color: RED, valign: "middle" });
-txt(s, "Giảng viên: Trương Thị Diệu Linh   ·   Hà Nội, tháng 12 năm 2026", { x: 0.42, y: 4.8, w: 10.8, h: 0.36, fontSize: 15, color: "5A5758", valign: "middle" });
+txt(s, "Mạng băng rộng vệ tinh quỹ đạo thấp", { x: 0.42, y: 3.75, w: 10.8, h: 0.45, fontSize: 19, color: HEX.dk1, valign: "middle" });
+txt(s, "Trần Văn Hậu – 20262405M", { x: 0.42, y: 4.35, w: 10.8, h: 0.4, fontSize: 19, bold: true, color: RED, valign: "middle" });
+txt(s, "Bùi Việt Hoàng – 20262408M", { x: 0.42, y: 4.75, w: 10.8, h: 0.4, fontSize: 19, bold: true, color: RED, valign: "middle" });
+txt(s, "Hà Nội, tháng 12 năm 2026", { x: 0.42, y: 5.25, w: 10.8, h: 0.36, fontSize: 15, color: "5A5758", valign: "middle" });
 s.addNotes("Giới thiệu đề tài. Tên Amazon Leo được dùng từ 13/11/2025 thay cho Project Kuiper – nguồn [5] (aboutamazon.com, bài 'Everything you need to know about Amazon Leo', câu đầu bài).");
 
 // ---- 2. Agenda
