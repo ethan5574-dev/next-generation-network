@@ -217,7 +217,7 @@ add(
   H2("3.3. Vai trò của mạng lưới laser trong kiến trúc hệ thống"),
   B("**Giảm trễ:** do ánh sáng truyền trong chân không nhanh hơn trong sợi thủy tinh, Amazon cho rằng mạng laser có thể truyền dữ liệu nhanh hơn khoảng 30% so với cùng quãng đường bằng cáp quang mặt đất [6]. Đây là ước tính của nhà sản xuất, chưa có đo kiểm độc lập."),
   B("**Phủ vùng không có gateway:** lưu lượng tới máy bay trên đại dương, đường bay vùng cực và vùng xa xôi được truyền qua liên kết laser giữa các vệ tinh [10]."),
-  B("**Tăng dung lượng hệ thống:** mô phỏng của MIT cho thấy với ISL 20 Gbps, chòm sao đầy đủ của Amazon đạt thông lượng cực đại 53,4 Tbps. Nếu không dùng ISL, thông lượng giảm khoảng 25% xuống 41,4 Tbps [14, tr.11–13]. Nghiên cứu này thực hiện năm 2021, khi Amazon chưa xác nhận có dùng ISL; giá trị ISL 20 Gbps là giả định của nhóm tác giả [14, tr.12]. Thử nghiệm năm 2023 đạt 100 Gbps [6], cao hơn nhiều so với giả định này."),
+  B("**Tăng dung lượng hệ thống:** mô phỏng của MIT cho thấy với ISL 20 Gbps, chòm sao đầy đủ của Amazon đạt thông lượng cực đại 53,4 Tbps. Nếu không dùng ISL, thông lượng giảm khoảng 25% xuống 41,4 Tbps [14, tr.11]. Nghiên cứu này thực hiện năm 2021, khi Amazon chưa xác nhận có dùng ISL; giá trị ISL 20 Gbps là giả định của nhóm tác giả [14, tr.12]. Thử nghiệm năm 2023 đạt 100 Gbps [6], cao hơn nhiều so với giả định này."),
   B("**Bảo mật và kết nối riêng:** Amazon mô tả mạng laser là mạng mesh an toàn [6]. Khách hàng doanh nghiệp có thể kết nối trực tiếp vào AWS (Direct to AWS) qua AWS Transit Gateway hoặc AWS Direct Connect Gateway [9]."),
 );
 
