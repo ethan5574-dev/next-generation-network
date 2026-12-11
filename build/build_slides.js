@@ -150,29 +150,36 @@ s.addNotes("Bố cục theo đúng 5 yêu cầu của đề tài. Mọi số li�
 pres.addSection({ title: "Vệ tinh & triển khai" });
 s = content("Vệ tinh & triển khai", 0);
 s.addText("Kiến trúc tổng thể: ba phân đoạn tích hợp", { placeholder: "title" });
+// Cột trái: kiến trúc (sơ đồ 3 phân đoạn) — cột phải: thử nghiệm thực tế đã đi qua kiến trúc đó
+txt(s, "① Kiến trúc: ba phân đoạn", { x: 0.6, y: 1.35, w: 7.5, h: 0.45, fontSize: 17, bold: true, color: C.text2, valign: "middle" });
+card(s, 2.35, 1.95, 4.0, 1.35, C.text2);
+txt(s, "Không gian", { x: 2.6, y: 2.05, w: 3.5, h: 0.45, fontSize: 18, bold: true, color: C.background1, valign: "middle" });
+txt(s, "3.232 vệ tinh LEO 590–630 km, liên kết laser tạo mạng mesh", { x: 2.6, y: 2.5, w: 3.5, h: 0.7, fontSize: 13, color: C.background1 });
 const seg = [
-  ["Không gian", "3.232 vệ tinh LEO 590–630 km, liên kết laser tạo mạng mesh"],
-  ["Mặt đất", "Gateway, ăng-ten TT&C, mạng toàn cầu, kết nối Internet / AWS"],
-  ["Người dùng", "Ăng-ten mảng pha Leo Nano / Pro / Ultra, ăng-ten hàng không"],
+  ["Mặt đất", "Gateway, ăng-ten TT&C, mạng toàn cầu, kết nối Internet / AWS", 0.6],
+  ["Người dùng", "Ăng-ten mảng pha Leo Nano / Pro / Ultra, ăng-ten hàng không", 4.7],
 ];
-seg.forEach((g, i) => {
-  const x = 0.6 + i * 4.1;
-  card(s, x, 1.5, 3.7, 2.2, i === 0 ? C.text2 : C.background2);
-  txt(s, g[0], { x: x + 0.25, y: 1.7, w: 3.2, h: 0.5, fontSize: 20, bold: true, color: i === 0 ? C.background1 : C.text2 });
-  txt(s, g[1], { x: x + 0.25, y: 2.3, w: 3.2, h: 1.3, fontSize: 15, color: i === 0 ? C.background1 : C.text1 });
+seg.forEach((g) => {
+  card(s, g[2], 4.6, 3.4, 1.75);
+  txt(s, g[0], { x: g[2] + 0.25, y: 4.72, w: 2.9, h: 0.45, fontSize: 18, bold: true, color: C.text2, valign: "middle" });
+  txt(s, g[1], { x: g[2] + 0.25, y: 5.2, w: 2.9, h: 1.05, fontSize: 13 });
 });
-// flow
-txt(s, "Luồng dữ liệu thử nghiệm đầu – cuối (11/2023)", { x: 0.6, y: 4.05, w: 8, h: 0.4, fontSize: 16, bold: true, color: C.text2 });
-const flow = ["Cáp quang AWS", "Gateway (Texas)", "Vệ tinh", "Thiết bị đầu cuối"];
-flow.forEach((f, i) => {
-  const x = 0.6 + i * 3.1;
-  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y: 4.6, w: 2.5, h: 0.8, fill: { color: C.background1 }, line: { color: HEX.accent3, width: 1.5 }, rectRadius: 0.08 });
-  txt(s, f, { x, y: 4.6, w: 2.5, h: 0.8, align: "center", valign: "middle", fontSize: 15, bold: true, color: C.accent3 });
-  if (i < 3) s.addShape(pres.shapes.RIGHT_ARROW, { x: x + 2.6, y: 4.85, w: 0.4, h: 0.3, fill: { color: C.accent2 }, line: { color: C.accent2 } });
+const link = { line: { color: HEX.accent3, width: 2, beginArrowType: "triangle", endArrowType: "triangle" } };
+s.addShape(pres.shapes.LINE, { x: 2.3, y: 3.3, w: 0.9, h: 1.3, flipH: true, ...link });
+s.addShape(pres.shapes.LINE, { x: 5.5, y: 3.3, w: 0.9, h: 1.3, ...link });
+txt(s, "Liên kết gateway\n(băng Ka)", { x: 0.6, y: 3.6, w: 1.75, h: 0.6, fontSize: 12, color: C.accent3, align: "right" });
+txt(s, "Liên kết người dùng\n(băng Ka)", { x: 6.4, y: 3.6, w: 1.75, h: 0.6, fontSize: 12, color: C.accent3 });
+s.addShape(pres.shapes.LINE, { x: 8.45, y: 1.4, w: 0, h: 5.0, line: { color: HEX.accent5, width: 1 } });
+txt(s, "② Kiểm chứng: thử nghiệm đầu – cuối (11/2023)", { x: 8.75, y: 1.35, w: 4.0, h: 0.7, fontSize: 16, bold: true, color: C.text2, valign: "middle" });
+[["Cáp quang AWS", "Mặt đất"], ["Gateway (Texas)", "Mặt đất"], ["Vệ tinh", "Không gian"], ["Thiết bị đầu cuối", "Người dùng"]].forEach((f, i) => {
+  const y = 2.2 + i * 1.08;
+  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 8.75, y, w: 4.0, h: 0.72, fill: { color: C.background1 }, line: { color: HEX.accent3, width: 1.5 }, rectRadius: 0.08 });
+  txt(s, f[0], { x: 8.95, y, w: 2.4, h: 0.72, valign: "middle", fontSize: 15, bold: true, color: C.accent3 });
+  txt(s, f[1], { x: 11.3, y, w: 1.3, h: 0.72, valign: "middle", align: "right", fontSize: 11, italic: true, color: C.accent4 });
+  if (i < 3) s.addShape(pres.shapes.DOWN_ARROW, { x: 10.6, y: y + 0.76, w: 0.3, h: 0.28, fill: { color: C.accent2 }, line: { color: C.accent2 } });
 });
-txt(s, "Cấp phép: FCC 20-102 (30/7/2020) → sửa đổi debris DA 23-114 (2/2023) → 3.232 vệ tinh DA 24-224 (3/2024) → thêm băng V, Gen2, Polar (2/2026) → miễn trừ mốc 50% DA 26-553 (6/2026)", { x: 0.6, y: 5.75, w: 12.1, h: 0.8, fontSize: 14, color: C.accent4 });
-SRC(s, "Nguồn: [5] mục ba thành phần; [7] thử nghiệm end-to-end; [1] đ.1–4; [2] đ.1; [3] đ.1; [4] đ.1, đ.3, cth.7–8");
-s.addNotes("Ba thành phần: nguồn [5]. Hồ sơ FCC còn liệt kê SDN, trung tâm vận hành, trạm TT&C: [1] đoạn 4 trang 2. Luồng AWS → gateway Texas → vệ tinh → terminal: [7] (Protoflight, 16/11/2023).");
+SRC(s, "Nguồn: [5] mục ba thành phần; [1] cth.7 tr.2 (liên kết khách hàng / gateway băng Ka); [7] thử nghiệm end-to-end 11/2023");
+s.addNotes("Ba thành phần: nguồn [5]. Hồ sơ FCC còn liệt kê SDN, trung tâm vận hành, trạm TT&C: [1] đoạn 4 trang 2. Liên kết khách hàng và gateway đều ở băng Ka: [1] chú thích 7 trang 2. Luồng AWS → gateway Texas → vệ tinh → terminal: [7] (Protoflight, 16/11/2023); nhãn phân đoạn bên cạnh mỗi bước là đối chiếu của học viên với sơ đồ kiến trúc. Quá trình cấp phép (nếu được hỏi): FCC 20-102 (30/7/2020) → sửa đổi debris DA 23-114 (2/2023) → 3.232 vệ tinh DA 24-224 (3/2024) → thêm băng V, Gen2, Polar (2/2026) → miễn trừ mốc 50% DA 26-553 (6/2026) – nguồn [1] đ.1–4; [2] đ.1; [3] đ.1; [4] đ.1, đ.3, cth.7–8.");
 
 // ---- 4. Constellation
 s = content("Vệ tinh & triển khai", 0);
