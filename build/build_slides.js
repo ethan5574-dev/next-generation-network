@@ -123,8 +123,8 @@ let s = pres.addSlide({ masterName: "TITLE", sectionTitle: "Mở đầu" });
 txt(s, "MẠNG THẾ HỆ MỚI – NEXT GENERATION NETWORK", { x: 0.42, y: 2.45, w: 10.8, h: 0.5, fontSize: 20, bold: true, color: NAVY, fontFace: THEME.headFontFace, valign: "middle" });
 s.addText("GIẢI PHÁP KỸ THUẬT CỦA HỆ THỐNG AMAZON LEO", { placeholder: "title" });
 txt(s, "Mạng băng rộng vệ tinh quỹ đạo thấp (tên cũ: Project Kuiper)", { x: 0.42, y: 3.75, w: 10.8, h: 0.45, fontSize: 19, color: HEX.dk1, valign: "middle" });
-txt(s, "Học viên: ................................", { x: 0.42, y: 4.35, w: 10.8, h: 0.42, fontSize: 19, bold: true, color: RED, valign: "middle" });
-txt(s, "Giảng viên: ................................   ·   Hà Nội, tháng 12 năm 2026", { x: 0.42, y: 4.8, w: 10.8, h: 0.36, fontSize: 15, color: "5A5758", valign: "middle" });
+txt(s, "Học viên: Trần Văn Hậu", { x: 0.42, y: 4.35, w: 10.8, h: 0.42, fontSize: 19, bold: true, color: RED, valign: "middle" });
+txt(s, "Giảng viên: Trương Thị Diệu Linh   ·   Hà Nội, tháng 12 năm 2026", { x: 0.42, y: 4.8, w: 10.8, h: 0.36, fontSize: 15, color: "5A5758", valign: "middle" });
 s.addNotes("Giới thiệu đề tài. Tên Amazon Leo được dùng từ 13/11/2025 thay cho Project Kuiper – nguồn [5] (aboutamazon.com, bài 'Everything you need to know about Amazon Leo', câu đầu bài).");
 
 // ---- 2. Agenda
@@ -151,7 +151,7 @@ pres.addSection({ title: "Vệ tinh & triển khai" });
 s = content("Vệ tinh & triển khai", 0);
 s.addText("Kiến trúc tổng thể: ba phân đoạn tích hợp", { placeholder: "title" });
 const seg = [
-  ["Không gian", "~3.232 vệ tinh LEO 590–630 km, liên kết laser tạo mạng mesh"],
+  ["Không gian", "3.232 vệ tinh LEO 590–630 km, liên kết laser tạo mạng mesh"],
   ["Mặt đất", "Gateway, ăng-ten TT&C, mạng toàn cầu, kết nối Internet / AWS"],
   ["Người dùng", "Ăng-ten mảng pha Leo Nano / Pro / Ultra, ăng-ten hàng không"],
 ];
@@ -200,9 +200,9 @@ s.addTable([
   ["Khách hàng", "17,7–18,6* ; 18,8–19,3 ; 19,7–20,2 GHz", "28,5–29,1 ; 29,5–30,0 GHz"],
   ["Gateway", "19,3–20,2 GHz", "27,5–28,5 ; 29,1–30,0 GHz"],
   ["TT&C", "19,25–19,4 GHz", "27,5–28,05 GHz (3 đoạn con)"],
-  ["Băng V (2026)", "37,5–42,5 GHz", "47,2–52,4 GHz"],
+  ["Băng V (2026)", "37,5–42,5* GHz", "47,2–52,4 GHz"],
 ], tblStyle(null, [2.0, 3.6, 3.2], 0.6, 1.5, { fontSize: 15, rowH: 0.62 }));
-txt(s, "* 17,7–17,8 GHz chỉ dùng ngoài lãnh thổ Mỹ", { x: 0.6, y: 4.75, w: 8.8, h: 0.35, fontSize: 12, italic: true, color: C.accent4 });
+txt(s, "* 17,7–17,8 GHz và 42,0–42,5 GHz chỉ dùng ngoài lãnh thổ Mỹ", { x: 0.6, y: 4.75, w: 8.8, h: 0.35, fontSize: 12, italic: true, color: C.accent4 });
 card(s, 9.8, 1.5, 2.9, 4.9);
 txt(s, "Ràng buộc", { x: 10.05, y: 1.65, w: 2.5, h: 0.4, fontSize: 18, bold: true, color: C.text2 });
 s.addText(bullets([
@@ -245,22 +245,22 @@ s.addNotes("Chu kỳ và vận tốc là tính toán của học viên: T = 2π�
 
 // ---- 7. Deployment chart
 s = content("Vệ tinh & triển khai", 0);
-s.addText("Mô hình triển khai: 396 vệ tinh sau 14 lần phóng", { placeholder: "title" });
-const missions = ["KA-01", "KA-02", "KF-01", "KF-02", "KA-03", "KF-03", "LA-04", "LE-01", "LA-05", "LA-06", "LE-02", "LA-07", "LE-03", "LA-08"];
-const cum = [27, 54, 78, 102, 129, 153, 180, 212, 241, 270, 302, 331, 367, 396];
+s.addText("Mô hình triển khai: 432 vệ tinh sau 15 sứ mệnh thành công", { placeholder: "title" });
+const missions = ["KA-01", "KA-02", "KF-01", "KF-02", "KA-03", "KF-03", "LA-04", "LE-01", "LA-05", "LA-06", "LE-02", "LA-07", "LE-03", "LA-08", "LE-04"];
+const cum = [27, 54, 78, 102, 129, 153, 180, 212, 241, 270, 302, 331, 367, 396, 432];
 s.addChart(pres.charts.BAR, [{ name: "Tích lũy", labels: missions, values: cum }], {
   x: 0.6, y: 1.35, w: 8.4, h: 5.4, barDir: "col", chartColors: [HEX.accent3],
   showValue: true, dataLabelPosition: "outEnd", dataLabelFontSize: 10, dataLabelColor: HEX.dk1, dataLabelFontFace: "+mn-lt",
   catAxisLabelFontSize: 10, catAxisLabelColor: HEX.accent4, catAxisLabelFontFace: "+mn-lt", catAxisLabelRotate: -45,
-  valAxisLabelFontSize: 10, valAxisLabelColor: HEX.accent4, valAxisLabelFontFace: "+mn-lt", valAxisMaxVal: 450,
+  valAxisLabelFontSize: 10, valAxisLabelColor: HEX.accent4, valAxisLabelFontFace: "+mn-lt", valAxisMaxVal: 500,
   valGridLine: { color: "E3E8F0", size: 0.5 }, catGridLine: { style: "none" }, showLegend: false,
-  showTitle: true, title: "Số vệ tinh sản xuất tích lũy (04/2025 – 07/2026)", titleFontSize: 13, titleColor: HEX.dk2, titleFontFace: "+mn-lt",
+  showTitle: true, title: "Số vệ tinh phóng thành công tích lũy (04/2025 – 11/2026)", titleFontSize: 13, titleColor: HEX.dk2, titleFontFace: "+mn-lt",
 });
 stat(s, "1.616", "Mốc 50% bắt buộc trước 30/7/2026", 9.4, 1.4, 3.3, C.accent6);
 stat(s, "3.232", "Mốc 100% trước 30/7/2029 (giữ nguyên)", 9.4, 2.95, 3.3);
-txt(s, "Tên lửa: Atlas V, Falcon 9, Ariane 64, Vulcan; >100 sứ mệnh trong danh mục. Sản xuất 30 VT/tuần.\n15/11/2026: Vulcan LV-01 gặp sự cố, mất 40 vệ tinh.", { x: 9.4, y: 4.55, w: 3.3, h: 2.2, fontSize: 13 });
-SRC(s, "Nguồn: [13] danh sách sứ mệnh & ghi chú 15/11/2026 (tổng 396 do học viên cộng); [1] đ.67b tr.23; [4] đ.3 tr.2, cth.36 tr.5");
-s.addNotes("Số vệ tinh mỗi lần phóng: [13] trang Mission updates (danh sách Previous missions). Tổng 396 là phép cộng của học viên, khớp câu 'nearly 400 satellites ... across 14 missions' trong [13]. Mốc 50%/100%: [1] đoạn 67b trang 23; 1.616 vệ tinh: [4] đoạn 3 trang 2. 30 vệ tinh/tuần: [4] chú thích 36 trang 5. Sự cố Vulcan: [13] Editor's note.");
+txt(s, "Tên lửa: Atlas V, Falcon 9, Ariane 64, Vulcan; >200 sứ mệnh trong danh mục. Sản xuất 30 VT/tuần.\n15/11/2026: LV-01 mất 40 VT; 24/11/2026: LE-04 phóng thêm 36 VT.", { x: 9.4, y: 4.55, w: 3.3, h: 2.2, fontSize: 13 });
+SRC(s, "Nguồn: [13] cập nhật 9/12/2026, danh sách sứ mệnh (tổng 432 do học viên cộng; biểu đồ chỉ tính sứ mệnh thành công); [1] đ.67b tr.23; [4] đ.3 tr.2, cth.36 tr.5");
+s.addNotes("Số vệ tinh mỗi lần phóng: [13] trang Mission updates (danh sách Previous missions). Tổng 432 là phép cộng của học viên từ 15 sứ mệnh thành công (14 sứ mệnh đầu 396 VT + LE-04 ngày 24/11/2026 thêm 36 VT), khớp câu 'more than 400 satellites' trong [13] cập nhật 9/12/2026. Sứ mệnh 15 LV-01 (15/11/2026) mất 40 VT nên không tính vào biểu đồ. Mốc 50%/100%: [1] đoạn 67b trang 23; 1.616 vệ tinh: [4] đoạn 3 trang 2. 30 vệ tinh/tuần: [4] chú thích 36 trang 5. Sự cố Vulcan: [13] Editor's note.");
 
 // ---- 8. OISL
 pres.addSection({ title: "Giao tiếp" });
@@ -379,8 +379,8 @@ s.addNotes("Biểu đồ: [14] slide 12 (bảng Final constellation). OneWeb 30,
 s = content("Đánh giá", 4);
 s.addText("Hạn chế và vấn đề tồn tại", { placeholder: "title" });
 const lim = [
-  ["Chậm tiến độ", "396 VT so với 1.616 VT yêu cầu; 1/2026 xin gia hạn 24 tháng"],
-  ["Mất ưu tiên phổ", "FCC miễn trừ 6/2026 nhưng VT phóng sau 30/7/2026 mất ưu tiên đến 3/2028"],
+  ["Chậm tiến độ", "432 VT so với 1.616 VT yêu cầu; 1/2026 xin gia hạn 24 tháng"],
+  ["Mất ưu tiên phổ", "FCC miễn trừ 6/2026 nhưng VT phóng sau 30/7/2026 mất ưu tiên tối đa đến 3/2028 (hoặc khi đạt 50%)"],
   ["Rủi ro phóng", "Vulcan LV-01 (15/11/2026) mất 40 VT; phụ thuộc nhiều nhà phóng"],
   ["Thiên văn", "92% VT vận hành sáng hơn giới hạn IAU; cấp sao TB 6,28"],
   ["Rác vũ trụ", "Thải bỏ hỏng 1% → rủi ro va chạm ≈ 1/21; FCC yêu cầu báo cáo bán niên"],
@@ -403,7 +403,7 @@ s.addText("Kết luận", { placeholder: "title" });
 const concl = [
   ["Công nghệ", "Tích hợp dọc: vệ tinh + laser 100 Gbps + chip Prometheus + mảng pha song công + AWS"],
   ["Vận hành bền vững", "Tuổi thọ 7 năm, cơ động chủ động, rời quỹ đạo ≤ 1 năm (đã kiểm chứng)"],
-  ["Thách thức chính", "Tốc độ triển khai: 396 / 1.616 VT ở mốc 50%, mất ưu tiên phổ tạm thời"],
+  ["Thách thức chính", "Tốc độ triển khai: 432 / 1.616 VT ở mốc 50%, mất ưu tiên phổ tạm thời"],
   ["Cần theo dõi", "Hiệu năng thực tế (độ trễ, tốc độ) khi dịch vụ thương mại mở rộng"],
 ];
 concl.forEach((c, i) => {
@@ -413,7 +413,7 @@ concl.forEach((c, i) => {
   txt(s, c[1], { x: 4.9, y, w: 7.8, h: 0.8, fontSize: 16, color: C.text1, valign: "middle" });
 });
 SRC(s, "Nguồn: tổng hợp từ [1]–[16] như các slide trước");
-s.addNotes("Mỗi ý trong kết luận đã có nguồn ở các slide trước: laser [6], Prometheus [8], Ultra [9], AWS [9]; 7 năm [2] đ.9; ≤ 1 năm [11], [12]; 396 [13], 1.616 [4] đ.3.");
+s.addNotes("Mỗi ý trong kết luận đã có nguồn ở các slide trước: laser [6], Prometheus [8], Ultra [9], AWS [9]; 7 năm [2] đ.9; ≤ 1 năm [11], [12]; 432 [13] cập nhật 9/12/2026, 1.616 [4] đ.3.");
 
 // ---- 15. References
 s = agendaSlide("Kết luận");
@@ -431,13 +431,31 @@ const refs = [
   "[10] Amazon, Gigabit antenna for commercial aviation, 13/4/2026 – aboutamazon.com/news/amazon-leo/amazon-leo-aviation-antenna-gigabit-wifi",
   "[11] Amazon, Safe, sustainable operations in space, 05/5/2023 – aboutamazon.com/…/amazon-project-kuiper-space-safety",
   "[12] Amazon, Wrap of prototype mission (deorbit), 23/5/2024 – aboutamazon.com/…/amazon-project-kuiper-deorbit-satellites",
-  "[13] Amazon, Amazon Leo mission updates, cập nhật 15/11/2026 – aboutamazon.com/…/project-kuiper-satellite-rocket-launch-progress-updates",
+  "[13] Amazon, Amazon Leo mission updates, cập nhật 9/12/2026 – aboutamazon.com/…/project-kuiper-satellite-rocket-launch-progress-updates",
   "[14] Pachler, del Portillo, Crawley, Cameron, IEEE ICC Workshops 2021 (MIT DSpace 1721.1/145323); slide NITRD 19/4/2022",
   "[15] Darwish et al., LEO Satellites in 5G and Beyond Networks, IEEE Access 2022 – arxiv.org/pdf/2110.08654",
   "[16] Mallama et al. (IAU CPS), Brightness of Amazon Leo Satellites, 12/1/2026 – arxiv.org/pdf/2601.07708",
 ];
-s.addText(refs.map((r, i) => ({ text: r, options: { breakLine: i < refs.length - 1, paraSpaceAfter: 2 } })), { x: 0.6, y: 1.35, w: 12.1, h: 5.5, fontSize: 12, color: HEX.dk1, margin: 0, valign: "top", isTextBox: true });
-s.addNotes("Đường dẫn đầy đủ có trong mục Tài liệu tham khảo của báo cáo và tệp Bang_doi_chieu_nguon.md.");
+const refUrls = [
+  "https://docs.fcc.gov/public/attachments/FCC-20-102A1.pdf",
+  "https://docs.fcc.gov/public/attachments/DA-23-114A1_Rcd.pdf",
+  "https://docs.fcc.gov/public/attachments/DA-24-224A1.pdf",
+  "https://docs.fcc.gov/public/attachments/DA-26-553A1.pdf",
+  "https://www.aboutamazon.com/news/innovation-at-amazon/what-is-amazon-project-kuiper",
+  "https://www.aboutamazon.com/news/innovation-at-amazon/amazon-project-kuiper-oisl-space-laser-december-2023-update",
+  "https://www.aboutamazon.com/news/innovation-at-amazon/amazon-project-kuiper-protoflight-mission-november-2023-update",
+  "https://www.aboutamazon.com/news/innovation-at-amazon/heres-your-first-look-at-project-kuipers-low-cost-customer-terminals",
+  "https://www.aboutamazon.com/news/amazon-leo/amazon-leo-satellite-internet-ultra-pro",
+  "https://www.aboutamazon.com/news/amazon-leo/amazon-leo-aviation-antenna-gigabit-wifi",
+  "https://www.aboutamazon.com/news/innovation-at-amazon/amazon-project-kuiper-space-safety",
+  "https://www.aboutamazon.com/news/innovation-at-amazon/amazon-project-kuiper-deorbit-satellites",
+  "https://www.aboutamazon.com/news/innovation-at-amazon/project-kuiper-satellite-rocket-launch-progress-updates",
+  "https://dspace.mit.edu/handle/1721.1/145323",
+  "https://arxiv.org/pdf/2110.08654",
+  "https://arxiv.org/pdf/2601.07708",
+];
+s.addText(refs.map((r, i) => ({ text: r, options: { breakLine: i < refs.length - 1, paraSpaceAfter: 2, hyperlink: { url: refUrls[i], tooltip: refUrls[i] } } })), { x: 0.6, y: 1.35, w: 12.1, h: 5.5, fontSize: 12, color: HEX.dk1, margin: 0, valign: "top", isTextBox: true });
+s.addNotes("Bấm trực tiếp vào từng mục [1]–[16] để mở nguồn. Đường dẫn đầy đủ cũng có trong mục Tài liệu tham khảo của báo cáo và tệp Bang_doi_chieu_nguon.md.");
 
 (async () => {
   const out = process.argv[2];

@@ -1,7 +1,7 @@
 # Bảng đối chiếu nguồn: Giải pháp kỹ thuật của hệ thống Amazon Leo
 
 Dùng khi trình bày: mỗi dòng ghi nội dung, nguồn, vị trí trong nguồn và **câu nguyên văn** để tìm nhanh (Ctrl/Cmd+F trong PDF hoặc trang web).
-Số nguồn [n] trùng với danh mục Tài liệu tham khảo trong báo cáo và slide. Truy cập ngày 23/11/2026.
+Số nguồn [n] trùng với danh mục Tài liệu tham khảo trong báo cáo và slide. Truy cập ngày 11/12/2026.
 
 ## Danh mục nguồn và đường dẫn
 
@@ -19,7 +19,7 @@ Số nguồn [n] trùng với danh mục Tài liệu tham khảo trong báo cáo
 | 10 | Amazon – Aviation antenna (13/4/2026) | https://www.aboutamazon.com/news/amazon-leo/amazon-leo-aviation-antenna-gigabit-wifi |
 | 11 | Amazon – Safe, sustainable operations in space (05/5/2023) | https://www.aboutamazon.com/news/innovation-at-amazon/amazon-project-kuiper-space-safety |
 | 12 | Amazon – Prototype deorbit (23/5/2024) | https://www.aboutamazon.com/news/innovation-at-amazon/amazon-project-kuiper-deorbit-satellites |
-| 13 | Amazon – Amazon Leo mission updates (cập nhật 15/11/2026) | https://www.aboutamazon.com/news/innovation-at-amazon/project-kuiper-satellite-rocket-launch-progress-updates |
+| 13 | Amazon – Amazon Leo mission updates (cập nhật 9/12/2026) | https://www.aboutamazon.com/news/innovation-at-amazon/project-kuiper-satellite-rocket-launch-progress-updates |
 | 14 | Pachler et al., IEEE ICC Workshops 2021 (slide NITRD 2022) | https://dspace.mit.edu/handle/1721.1/145323 · https://www.nitrd.gov/nitrdgroups/images/2022/JET-Nils-Pachler-04192022.pdf |
 | 15 | Darwish et al., IEEE Access 2022 (arXiv:2110.08654) | https://arxiv.org/pdf/2110.08654 |
 | 16 | Mallama et al., arXiv:2601.07708 (12/1/2026) | https://arxiv.org/pdf/2601.07708 |
@@ -89,8 +89,9 @@ Số nguồn [n] trùng với danh mục Tài liệu tham khảo trong báo cáo
 | 1.616 vệ tinh (50%), 3.232 (100%) | [4] đ.3, tr.2 | "required to deploy 1,616 satellites by July 30, 2026" |
 | 5 vệ tinh/ngày (Kirkland), >80 lần phóng | [5] | "build up to five satellites per day", "secured more than 80 launches" |
 | 30 vệ tinh/tuần | [4] cth.36, tr.5 | "scaling manufacturing capabilities to 30 satellites per week" |
-| Danh sách 14 sứ mệnh, >100 sứ mệnh | [13] | danh sách "Previous missions"; "more than 100 missions" |
-| Tổng 396 vệ tinh | **Học viên cộng** từ danh sách [13]; khớp câu "nearly 400 satellites to date across 14 missions" | – |
+| Danh sách 16 sứ mệnh, >200 sứ mệnh trong danh mục | [13] | danh sách "Previous missions"; "more than 200 missions" |
+| LE-04 phóng 36 vệ tinh ngày 24/11/2026 | [13] Mission No. 16 | "Mission name: LE-04 (Leo Europe 4)", "Number of satellites: 36" |
+| Tổng 432 vệ tinh phóng thành công tích lũy | **Học viên cộng** từ danh sách [13] (15 sứ mệnh thành công, không tính LV-01 mất 40 VT); khớp câu "more than 400 satellites to date" | – |
 | Vulcan LV-01 mất vệ tinh 15/11/2026 | [13] Editor’s note | "ULA experienced an anomaly with the Vulcan rocket carrying Leo satellites, and the payload was lost" |
 | Enterprise preview 11/2025, >150 vệ tinh | [9] | "With more than 150 satellites in orbit" |
 

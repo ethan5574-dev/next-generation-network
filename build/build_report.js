@@ -74,8 +74,8 @@ add(
   PC("**VỆ TINH BĂNG RỘNG AMAZON LEO**", { run: { size: 36 } }),
   PC("*(tên cũ: Project Kuiper)*"),
   new Paragraph({ children: [], spacing: { before: 1600 } }),
-  new Paragraph({ children: runs("Giảng viên hướng dẫn: ......................................"), indent: { left: 2268 } }),
-  new Paragraph({ children: runs("Học viên thực hiện: ........................................"), indent: { left: 2268 } }),
+  new Paragraph({ children: runs("Giảng viên hướng dẫn: Trương Thị Diệu Linh"), indent: { left: 2268 } }),
+  new Paragraph({ children: runs("Học viên thực hiện: Trần Văn Hậu"), indent: { left: 2268 } }),
   new Paragraph({ children: runs("Mã số học viên: ............................................."), indent: { left: 2268 } }),
   new Paragraph({ children: [], spacing: { before: 2000 } }),
   PC("Hà Nội, tháng 11 năm 2026"),
@@ -120,7 +120,7 @@ add(
   H2("1.2. Kiến trúc tổng thể"),
   P("Theo mô tả chính thức của Amazon, Amazon Leo gồm ba thành phần chính: hạ tầng mặt đất, vệ tinh và thiết bị đầu cuối khách hàng [5]. Hồ sơ gửi FCC mô tả chi tiết hơn: ngoài vệ tinh, hệ thống gồm trạm gateway mặt đất, thiết bị đầu cuối khách hàng, chức năng “mạng điều khiển bằng phần mềm” (software-defined network) và điều khiển vệ tinh, trung tâm vận hành vệ tinh, các trạm TT&C và các công nghệ khác [1, đ.4, tr.2]."),
   table(["Phân đoạn", "Thành phần", "Chức năng", "Nguồn"], [
-    ["Không gian", "Chòm sao ~3.232 vệ tinh LEO ở 590–630 km, có liên kết laser giữa các vệ tinh", "Chuyển tiếp lưu lượng giữa gateway và khách hàng; định tuyến trong không gian qua mạng lưới laser", "[3, đ.4]; [5]; [6]"],
+    ["Không gian", "Chòm sao 3.232 vệ tinh LEO ở 590–630 km, có liên kết laser giữa các vệ tinh", "Chuyển tiếp lưu lượng giữa gateway và khách hàng; định tuyến trong không gian qua mạng lưới laser", "[3, đ.4]; [5]; [6]"],
     ["Mặt đất", "Ăng-ten gateway, ăng-ten TT&C, mạng toàn cầu, PoP", "Gửi/nhận dữ liệu khách hàng tới vệ tinh; đo xa – điều khiển; nối tới Internet, đám mây công cộng hoặc mạng riêng", "[5]"],
     ["Người dùng", "Ăng-ten Leo Nano, Leo Pro, Leo Ultra (và ăng-ten hàng không)", "Kết hợp ăng-ten và bộ xử lý trong một khối nhỏ gọn, kết nối thiết bị của khách hàng", "[5]; [10]"],
   ], [1.4, 2.8, 3.6, 1.3]),
@@ -183,7 +183,7 @@ add(
 
   H2("2.7. Mô hình triển khai"),
   P("**Triển khai theo pha.** Theo hồ sơ, hệ thống được triển khai trong năm pha và bắt đầu cung cấp dịch vụ khi 578 vệ tinh đầu tiên được phóng [1, đ.5, tr.2]. Theo quy định 47 CFR §25.164(b), Kuiper phải phóng và vận hành 50% số vệ tinh trước 30/7/2026 và toàn bộ trước 30/7/2029. Nếu không đạt, giấy phép có thể bị giới hạn ở số vệ tinh đang vận hành tại thời điểm mốc, và Kuiper mất khoản bảo lãnh (surety bond) [1, đ.67b và 68, tr.23]. Với 3.232 vệ tinh, mốc 50% tương ứng 1.616 vệ tinh [4, đ.3, tr.2]."),
-  P("**Sản xuất và phóng.** Nhà máy ở Kirkland (Washington) có thể sản xuất tới 5 vệ tinh mỗi ngày. Vệ tinh được tích hợp với tên lửa tại cơ sở xử lý ở Trung tâm Vũ trụ Kennedy (Florida) [5]. Trong hồ sơ năm 2026, Amazon cho biết đã nâng năng lực sản xuất lên 30 vệ tinh mỗi tuần [4, cth.36, tr.5]. Amazon đã ký hợp đồng hơn 80 lần phóng với Arianespace, Blue Origin, SpaceX và ULA [5]. Trang cập nhật sứ mệnh mới nhất cho biết danh mục đã lên tới hơn 100 sứ mệnh [13]."),
+  P("**Sản xuất và phóng.** Nhà máy ở Kirkland (Washington) có thể sản xuất tới 5 vệ tinh mỗi ngày. Vệ tinh được tích hợp với tên lửa tại cơ sở xử lý ở Trung tâm Vũ trụ Kennedy (Florida) [5]. Trong hồ sơ năm 2026, Amazon cho biết đã nâng năng lực sản xuất lên 30 vệ tinh mỗi tuần [4, cth.36, tr.5]. Amazon đã ký hợp đồng hơn 80 lần phóng với Arianespace, Blue Origin, SpaceX và ULA [5]. Trang cập nhật sứ mệnh (cập nhật 9/12/2026) cho biết danh mục đã lên tới hơn 200 sứ mệnh [13]."),
   table(["#", "Sứ mệnh", "Ngày phóng", "Tên lửa", "Số vệ tinh"], [
     ["1", "KA-01", "28/04/2025", "Atlas V 551", "27"],
     ["2", "KA-02", "23/06/2025", "Atlas V", "27"],
@@ -200,9 +200,10 @@ add(
     ["13", "LE-03", "17/06/2026", "Ariane 64", "36"],
     ["14", "LA-08", "02/07/2026", "Atlas V", "29"],
     ["15", "LV-01", "15/11/2026", "Vulcan", "40 (mất do sự cố tên lửa)"],
+    ["16", "LE-04", "24/11/2026", "Ariane 64", "36"],
   ], [0.6, 1.4, 1.8, 1.8, 2.6]),
   CAP("Bảng 2.3. Các sứ mệnh phóng vệ tinh sản xuất. Nguồn: [13, danh sách Previous missions]"),
-  P("Cộng số vệ tinh của 14 sứ mệnh thành công được 396 vệ tinh (tính toán của học viên từ [13]). Con số này khớp với thông tin “gần 400 vệ tinh qua 14 sứ mệnh” trên trang của Amazon [13]. Sứ mệnh thứ 15 (LV-01, ngày 15/11/2026) gặp sự cố tên lửa Vulcan và mất toàn bộ vệ tinh [13, ghi chú biên tập]."),
+  P("Cộng số vệ tinh của 15 sứ mệnh thành công được 432 vệ tinh (tính toán của học viên từ [13]: 396 vệ tinh sau 14 sứ mệnh đầu, cộng 36 vệ tinh của LE-04 ngày 24/11/2026). Con số này khớp với thông tin “hơn 400 vệ tinh” trên trang của Amazon (cập nhật 9/12/2026) [13]. Sứ mệnh thứ 15 (LV-01, ngày 15/11/2026) gặp sự cố tên lửa Vulcan và mất toàn bộ 40 vệ tinh nên không tính vào tổng trên [13, ghi chú biên tập]."),
   P("**Giai đoạn thương mại.** Amazon bắt đầu chương trình dùng thử cho doanh nghiệp (enterprise preview) vào tháng 11/2025, khi có hơn 150 vệ tinh trên quỹ đạo, và dự kiến mở rộng thương mại trong năm 2026 [9]; [5]."),
 );
 
@@ -305,7 +306,7 @@ add(
 add(
   H1("KẾT LUẬN"),
   P("Amazon Leo là hệ thống băng rộng LEO thế hệ mới với giải pháp kỹ thuật tích hợp theo chiều dọc. Thành phần chính gồm: chòm sao Gen1 3.232 vệ tinh ở 590–630 km trên bốn lớp quỹ đạo [3]; băng Ka với 2,5 GHz băng thông mỗi chiều [1]; [14], bổ sung băng V từ 2026 [4]; mạng mesh laser 100 Gbps [6]; chip Prometheus dùng chung cho vệ tinh, gateway và thiết bị đầu cuối với năng lực xử lý 1 Tbps trên mỗi vệ tinh [8]; ăng-ten mảng pha song công không bộ phận chuyển động tới 1 Gbps [9]; và hạ tầng mặt đất hơn 300 gateway tích hợp sâu với AWS [10]; [9]. Về bền vững, hệ thống có tuổi thọ thiết kế 7 năm và cam kết rời quỹ đạo trong vòng một năm [2]; [11]."),
-  P("Hạn chế lớn nhất hiện nay không nằm ở công nghệ mà ở tốc độ triển khai. Đến 15/11/2026, Amazon mới đưa khoảng 396 vệ tinh lên quỹ đạo [13], so với yêu cầu 1.616 vệ tinh cho mốc 50% [4]. Hệ quả là Amazon bị tạm hạ quyền ưu tiên phổ tần và chịu áp lực cạnh tranh. Các thách thức kỹ thuật vốn có của LEO, gồm chuyển giao định kỳ, Doppler lớn ở băng Ka, trễ biến thiên và can nhiễu GSO/NGSO, được giải quyết bằng ăng-ten mảng pha điều hướng điện tử, quỹ đạo dự đoán được và mạng laser. Tuy vậy, hiệu năng thực tế ở quy mô lớn vẫn cần được kiểm chứng độc lập khi dịch vụ thương mại mở rộng."),
+  P("Hạn chế lớn nhất hiện nay không nằm ở công nghệ mà ở tốc độ triển khai. Đến 9/12/2026, Amazon mới phóng thành công tích lũy 432 vệ tinh [13], so với yêu cầu 1.616 vệ tinh cho mốc 50% [4]. Hệ quả là Amazon bị tạm hạ quyền ưu tiên phổ tần và chịu áp lực cạnh tranh. Các thách thức kỹ thuật vốn có của LEO, gồm chuyển giao định kỳ, Doppler lớn ở băng Ka, trễ biến thiên và can nhiễu GSO/NGSO, được giải quyết bằng ăng-ten mảng pha điều hướng điện tử, quỹ đạo dự đoán được và mạng laser. Tuy vậy, hiệu năng thực tế ở quy mô lớn vẫn cần được kiểm chứng độc lập khi dịch vụ thương mại mở rộng."),
 );
 
 // ---------- References ----------
@@ -322,7 +323,7 @@ const refs = [
   "Amazon, “Amazon Leo introduces gigabit-speed antenna for commercial aviation”, 13/4/2026. https://www.aboutamazon.com/news/amazon-leo/amazon-leo-aviation-antenna-gigabit-wifi",
   "Amazon, “How Amazon designed Project Kuiper to promote safe, sustainable operations in space”, 05/5/2023. https://www.aboutamazon.com/news/innovation-at-amazon/amazon-project-kuiper-space-safety",
   "Amazon, “Amazon prepares to wrap successful Project Kuiper prototype mission”, 23/5/2024. https://www.aboutamazon.com/news/innovation-at-amazon/amazon-project-kuiper-deorbit-satellites",
-  "Amazon, “Amazon Leo mission updates”, đăng 10/6/2025, cập nhật 15/11/2026 (truy cập 23/11/2026). https://www.aboutamazon.com/news/innovation-at-amazon/project-kuiper-satellite-rocket-launch-progress-updates",
+  "Amazon, “Amazon Leo mission updates”, đăng 10/6/2025, cập nhật 9/12/2026 (truy cập 11/12/2026). https://www.aboutamazon.com/news/innovation-at-amazon/project-kuiper-satellite-rocket-launch-progress-updates",
   "N. Pachler, I. del Portillo, E. F. Crawley, B. G. Cameron, “An Updated Comparison of Four Low Earth Orbit Satellite Constellation Systems to Provide Global Broadband”, IEEE International Conference on Communications Workshops, 2021 (bản lưu MIT DSpace: https://dspace.mit.edu/handle/1721.1/145323); số trang trích dẫn theo bài trình bày của tác giả: N. Pachler, “A brief comparison of the next generation of Satellite Communications”, NITRD, 19/4/2022. https://www.nitrd.gov/nitrdgroups/images/2022/JET-Nils-Pachler-04192022.pdf",
   "T. Darwish, G. K. Kurt, H. Yanikomeroglu, M. Bellemare, G. Lamontagne, “LEO Satellites in 5G and Beyond Networks: A Review from a Standardization Perspective”, IEEE Access, vol. 10, 2022; arXiv:2110.08654 (số trang theo bản PDF arXiv). https://arxiv.org/pdf/2110.08654",
   "A. Mallama, R. E. Cole, H. Zhi, B. Young, J. Respler, O. Zamora, M. Dadighat (IAU CPS), “Brightness Characterization and Modeling for Amazon Leo Satellites”, arXiv:2601.07708, 12/01/2026. https://arxiv.org/pdf/2601.07708",
