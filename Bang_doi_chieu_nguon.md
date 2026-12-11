@@ -5,24 +5,23 @@ Số nguồn [n] trùng với danh mục Tài liệu tham khảo trong báo cáo
 
 ## Danh mục nguồn và đường dẫn
 
-| # | Nguồn | Link |
+| # | Nguồn (loại nguồn) | Link |
 |---|---|---|
-| 1 | FCC 20-102, Order and Authorization (30/7/2020) | https://docs.fcc.gov/public/attachments/FCC-20-102A1.pdf |
-| 2 | FCC DA 23-114, Orbital Debris Modification (08/2/2023) | https://docs.fcc.gov/public/attachments/DA-23-114A1_Rcd.pdf |
-| 3 | FCC DA 24-224, Modification 3.232 vệ tinh (08/3/2024) | https://docs.fcc.gov/public/attachments/DA-24-224A1.pdf |
-| 4 | FCC DA 26-553, Milestone Waiver (05/6/2026) | https://docs.fcc.gov/public/attachments/DA-26-553A1.pdf |
-| 5 | Amazon – Everything you need to know about Amazon Leo | https://www.aboutamazon.com/news/innovation-at-amazon/what-is-amazon-project-kuiper |
-| 6 | Amazon – Optical mesh network tests (14/12/2023) | https://www.aboutamazon.com/news/innovation-at-amazon/amazon-project-kuiper-oisl-space-laser-december-2023-update |
-| 7 | Amazon – Protoflight mission 100% success (16/11/2023) | https://www.aboutamazon.com/news/innovation-at-amazon/amazon-project-kuiper-protoflight-mission-november-2023-update |
-| 8 | Amazon – First look at customer terminals (14/3/2023) | https://www.aboutamazon.com/news/innovation-at-amazon/heres-your-first-look-at-project-kuipers-low-cost-customer-terminals |
-| 9 | Amazon – Leo Ultra & enterprise preview (24/11/2025) | https://www.aboutamazon.com/news/amazon-leo/amazon-leo-satellite-internet-ultra-pro |
-| 10 | Amazon – Aviation antenna (13/4/2026) | https://www.aboutamazon.com/news/amazon-leo/amazon-leo-aviation-antenna-gigabit-wifi |
-| 11 | Amazon – Safe, sustainable operations in space (05/5/2023) | https://www.aboutamazon.com/news/innovation-at-amazon/amazon-project-kuiper-space-safety |
-| 12 | Amazon – Prototype deorbit (23/5/2024) | https://www.aboutamazon.com/news/innovation-at-amazon/amazon-project-kuiper-deorbit-satellites |
-| 13 | Amazon – Amazon Leo mission updates (cập nhật 9/12/2026) | https://www.aboutamazon.com/news/innovation-at-amazon/project-kuiper-satellite-rocket-launch-progress-updates |
-| 14 | Pachler et al., IEEE ICC Workshops 2021 (slide NITRD 2022) | https://dspace.mit.edu/handle/1721.1/145323 · https://www.nitrd.gov/nitrdgroups/images/2022/JET-Nils-Pachler-04192022.pdf |
-| 15 | Darwish et al., IEEE Access 2022 (arXiv:2110.08654) | https://arxiv.org/pdf/2110.08654 |
-| 16 | Mallama et al., arXiv:2601.07708 (12/1/2026) | https://arxiv.org/pdf/2601.07708 |
+| 1 | (Văn bản FCC) FCC 20-102, Order and Authorization (30/7/2020) | https://docs.fcc.gov/public/attachments/FCC-20-102A1.pdf |
+| 2 | (Văn bản FCC) FCC DA 23-114, Orbital Debris Modification (08/2/2023) | https://docs.fcc.gov/public/attachments/DA-23-114A1_Rcd.pdf |
+| 3 | (Văn bản FCC) FCC DA 24-224, Modification 3.232 vệ tinh (08/3/2024) | https://docs.fcc.gov/public/attachments/DA-24-224A1.pdf |
+| 4 | (Văn bản FCC) FCC DA 26-553, Milestone Waiver (05/6/2026) | https://docs.fcc.gov/public/attachments/DA-26-553A1.pdf |
+| 5 | (Trang tin chính thức của Amazon) Amazon – Everything you need to know about Amazon Leo | https://www.aboutamazon.com/news/innovation-at-amazon/what-is-amazon-project-kuiper |
+| 6 | (Trang tin chính thức của Amazon) Amazon – Optical mesh network tests (14/12/2023) | https://www.aboutamazon.com/news/innovation-at-amazon/amazon-project-kuiper-oisl-space-laser-december-2023-update |
+| 7 | (Trang tin chính thức của Amazon) Amazon – Protoflight mission 100% success (16/11/2023) | https://www.aboutamazon.com/news/innovation-at-amazon/amazon-project-kuiper-protoflight-mission-november-2023-update |
+| 8 | (Trang tin chính thức của Amazon) Amazon – First look at customer terminals (14/3/2023) | https://www.aboutamazon.com/news/innovation-at-amazon/heres-your-first-look-at-project-kuipers-low-cost-customer-terminals |
+| 9 | (Trang tin chính thức của Amazon) Amazon – Leo Ultra & enterprise preview (24/11/2025) | https://www.aboutamazon.com/news/amazon-leo/amazon-leo-satellite-internet-ultra-pro |
+| 10 | (Trang tin chính thức của Amazon) Amazon – Aviation antenna (13/4/2026) | https://www.aboutamazon.com/news/amazon-leo/amazon-leo-aviation-antenna-gigabit-wifi |
+| 11 | (Trang tin chính thức của Amazon) Amazon – Safe, sustainable operations in space (05/5/2023) | https://www.aboutamazon.com/news/innovation-at-amazon/amazon-project-kuiper-space-safety |
+| 12 | (Trang tin chính thức của Amazon) Amazon – Prototype deorbit (23/5/2024) | https://www.aboutamazon.com/news/innovation-at-amazon/amazon-project-kuiper-deorbit-satellites |
+| 13 | (Trang tin chính thức của Amazon) Amazon – Amazon Leo mission updates (cập nhật 9/12/2026) | https://www.aboutamazon.com/news/innovation-at-amazon/project-kuiper-satellite-rocket-launch-progress-updates |
+| 14 | (Bài báo hội nghị IEEE; số trang trích theo slide NITRD của tác giả) Pachler et al., IEEE ICC Workshops 2021, DOI 10.1109/ICCWorkshops50388.2021.9473799 (slide NITRD 2022) | https://dspace.mit.edu/handle/1721.1/145323 · https://www.nitrd.gov/nitrdgroups/images/2022/JET-Nils-Pachler-04192022.pdf |
+| 15 | (Trang sản phẩm chính thức của Amazon) Amazon Leo Technology – Leo Nano, Pro & Ultra (truy cập 11/12/2026; chỉ dùng trong slide) | https://leo.amazon.com/technology |
 
 ## Đối chiếu theo nội dung
 
@@ -40,18 +39,15 @@ Số nguồn [n] trùng với danh mục Tài liệu tham khảo trong báo cáo
 | Nội dung | Nguồn – vị trí | Câu nguyên văn để tìm |
 |---|---|---|
 | 3.236 vệ tinh, 98 mặt phẳng, 590/610/630 km | [1] đ.4, tr.2 | "operating 3,236 satellites in 98 orbital planes at altitudes of 590 km, 610 km, and 630 km" |
-| 784 / 1.296 / 1.156 vệ tinh theo lớp (2020) | [1] cth.3, tr.2 | "At 590 km, Kuiper plans 28 orbital planes with 28 satellites per plane" |
 | Vùng phủ 56°B–56°N | [1] đ.4, tr.2 | "continuous coverage to customers within approximately 56°N and 56°S latitude" |
 | Không phục vụ phần lớn Alaska | [1] cth.5, tr.2 | "service cannot be provided to the majority of Alaska" |
 | 5 pha, bắt đầu dịch vụ khi có 578 vệ tinh | [1] đ.5, tr.2 | "deployed in five phases, and service will begin once the first 578 satellites are launched" |
 | Giảm còn 3.232 vệ tinh | [3] đ.1, tr.1 | "reduces the total number of satellites specified in its constellation from 3,236 to 3,232" |
 | Bảng 4 lớp quỹ đạo (33°, 30°, 42°, 51,9°) | [3] đ.4, tr.2 | "seven hundred eighty-two satellites at 590 km altitude and 33 degrees inclination" |
-| Gen2 3.212 VT, Polar 1.292 VT, mốc 2032/2035 | [4] cth.8, tr.2 | "authorized Amazon’s Gen2 system (3,212 satellites) and Polar system (1,292 satellites)" |
+| Gen2 3.212 VT, Polar 1.292 VT; mốc 50% trước 10/2/2032, 100% trước 10/2/2035 | [4] cth.8, tr.2 | "requiring 50% deployment no later than February 10, 2032 and 100% deployment no later than February 10, 2035" |
 | Độ cao 590–630 km | [5]; [11] | "orbit between 590 and 630 kilometers" |
 | Giữ độ cao trong ±9 km | [11] | "each satellite will operate within 9 kilometers of its assigned altitude" |
 | Thả ở ~465 km rồi nâng lên 630 km (LE-04) | [13] Mission No. 16 | "raised to their assigned operational altitude of 392 miles (630 kilometers)" |
-| Phóng vào 480 km, 51,9° rồi nâng lên 630 km | [16] mục 2, tr.1–2 | "injected into 51.9° inclination orbits at 480 km and then ascended to 630 km" |
-| Chu kỳ 96,5–97,3 phút; v ≈ 7,5 km/s | **Học viên tự tính**: T = 2π√(a³/μ), v = √(μ/a); μ = 398 600 km³/s², R = 6 378 km; h từ [3] | – |
 
 ### Tần số
 | Nội dung | Nguồn – vị trí | Câu nguyên văn để tìm |
@@ -115,21 +111,16 @@ Số nguồn [n] trùng với danh mục Tài liệu tham khảo trong báo cáo
 | >300 gateway | [10] | "building more than 300 ground gateways" |
 | >4.000 ăng-ten gateway (mô phỏng) | [14] slide 13 | "more than 4,000 gateway antennas" |
 | Direct to AWS | [9] | "AWS Transit Gateway or AWS Direct Connect Gateway" |
-| Yêu cầu thủ tục handover (bent-pipe/regenerative, chuẩn bị, thất bại, lossless) | [15] tr.8 | "it should handle handover preparation and failure while also supporting lossless handover" |
-| Handover định kỳ khi người dùng đứng yên | **Suy luận của học viên** từ thời gian lượt bay ~3,5 phút (tự tính) và cửa sổ 30–120 s [7] | – |
-| Doppler phụ thuộc băng tần, bù nhờ quỹ đạo dự đoán được | [15] tr.8 | "most of the Doppler shift and variation rate can be compensated" |
-| Ngưỡng bù Doppler 480 kHz băng Ka | [15] bảng tr.17 | "less than 48 kHz for S band and 480 kHz for Ka band" |
-| RTT LEO 30–50 ms | [15] tr.5 | "LEO-based satellite access with RTT of 30-50 ms" |
-| Trễ thay đổi theo khoảng cách nghiêng | [15] tr.5, tr.8 | "propagation delay varies due to changes in satellite and user positions" |
-| Suy hao mưa Ka 20–30 dB | [15] tr.8 | "typically between 20 and 30 dB in Ka band for 99.95% availability" |
+| Chuyển giao liên kết giữa các vệ tinh (ăng-ten hàng không, 933 km/h) | [10] | "It then seamlessly hands off that link from one satellite to another as the aircraft and satellites move relative to each other" |
+| Gateway nối cáp quang tới AWS rồi ra Internet | [10] | "each of which uses our global fiber network to reach the nearest AWS edge location and then onward to the internet" |
 | Cửa sổ liên lạc 30–120 giây (nguyên mẫu) | [7] | "Each contact window ranged from approximately 30-120 seconds" |
 | Sự kiện thẳng hàng (in-line) – chia phổ | [1] cth.87, tr.12; đ.46 tr.17 | "The spectrum would be split for the duration of the in-line event" |
-| Trễ 2,0–3,4 ms; Doppler ±340–565 kHz; lượt bay ~3,5 phút | **Học viên tự tính** (góc ngẩng 35°, h = 590–630 km): d = √((R+h)² − R²cos²ε) − R·sinε; f_D = (v_r/c)·f với v_r = v·(R/(R+h))·cosε | – |
 
 ### Thiết bị mặt đất
 | Nội dung | Nguồn – vị trí | Câu nguyên văn để tìm |
 |---|---|---|
 | Nano 7×7" 100 Mbps; Pro 11×11" 400 Mbps; Ultra 1 Gbps/400 Mbps | [5] | "a 7x7” model that delivers downlink speeds up to 100 Mbps" |
+| Ảnh so sánh Nano 7×7 in/2,2 lbs; Pro 11×11 in/5,3 lbs; Ultra 20×30×1,9 in/43,0 lbs (slide 11) | [15] | ảnh so sánh trên trang Technology: "Up to 100 Mbps", "Up to 400 Mbps", "Up to 1 Gbps", "400 Mbps uploads" |
 | Ultra song công, không bộ phận chuyển động | [9] | "The full-duplex phased array antenna provides download speeds of up to 1 Gbps" |
 | Kích thước 19×30 inch (thiết kế 2023) | [8] | "The device measures 19 inches by 30 inches" |
 | Mẫu standard < 11", < 5 pound, < 400 USD | [8] | "less than 11 inches square and 1 inch thick" |
@@ -147,5 +138,5 @@ Số nguồn [n] trùng với danh mục Tài liệu tham khảo trong báo cáo
 | Rủi ro va chạm 1/42 (0,5%), 1/21 (1%) | [2] đ.10–11, tr.3–4 | "about 1 in 42", "approximately 1 in 21" |
 | Báo cáo bán niên về độ tin cậy thải bỏ | [2] đ.11 tr.4; đ.50 tr.12 | "We will require semi-annual reporting" |
 | Điều kiện thiên văn (NSF, báo cáo hằng năm) | [2] đ.27 tr.9; đ.56 tr.13 | "darkening, deflecting light away from the Earth, attitude maneuvering" |
-| 92% sáng hơn giới hạn IAU, cấp sao TB 6,28 | [16] tóm tắt, tr.1 | "92% exceeded the brightness limit recommended by the IAU" |
+| Phối hợp NSF, báo cáo hằng năm (nhắc lại năm 2024) | [3] đ.50 | "Kuiper must coordinate with NSF to achieve a mutually acceptable agreement" |
 | Thông lượng mô phỏng, mức sử dụng vệ tinh | [14] slide 10–13 | bảng "Satellite utilization (%)" |

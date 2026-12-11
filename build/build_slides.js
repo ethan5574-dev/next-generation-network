@@ -81,6 +81,8 @@ const remap = (s, map) => {
   return s;
 };
 const K = 0.91;
+// Viết theo tọa độ thật trên slide (sau remap)
+const Y = (y) => 1.3 + (y - 1.5) / K, H = (h) => h / K;
 const content = (sectionTitle, tab) => {
   const s = pres.addSlide({ masterName: "CONTENT", sectionTitle });
   TABS.forEach((t, i) => s.addText(t, { x: i * W_TAB, y: 0, w: W_TAB, h: 0.435, align: "center", valign: "middle", margin: 0, fontSize: 12, bold: i === tab,
@@ -90,7 +92,7 @@ const content = (sectionTitle, tab) => {
     if (o.y < 1.2) return;
     o.y = 1.5 + (o.y - 1.3) * K;
     if (o.h) o.h *= K;
-    if (o.rowH) o.rowH *= K;
+    if (o.rowH) o.rowH = Array.isArray(o.rowH) ? o.rowH.map((r) => r * K) : o.rowH * K;
   });
 };
 const agendaSlide = (sectionTitle) => remap(pres.addSlide({ masterName: "AGENDA", sectionTitle }), (o) => {
@@ -100,6 +102,7 @@ const agendaSlide = (sectionTitle) => remap(pres.addSlide({ masterName: "AGENDA"
 
 const SRC = (s, txt) => s.addText(txt, { x: 0.867, y: 6.95, w: 11.3, h: 0.35, fontSize: 10, italic: true, color: C.accent4, margin: 0, isTextBox: true, objectName: "source" });
 const card = (s, x, y, w, h, fill = C.background2) => s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y, w, h, fill: { color: fill }, line: { color: fill }, rectRadius: 0.08 });
+const img = (s, f, x, y, w, h) => s.addImage({ path: ASSET("leo/" + f), x, y, w, h, sizing: { type: "crop", w, h }, line: { color: "C9D6EA", width: 1 } });
 const txt = (s, t, o) => s.addText(t, { isTextBox: true, margin: 0, color: C.text1, fontSize: 15, valign: "top", ...o });
 const circleNum = (s, n, x, y, d = 0.5) => {
   s.addShape(pres.shapes.RECTANGLE, { x, y, w: d, h: d, fill: { color: NAVY }, line: { color: NAVY } });
@@ -133,7 +136,7 @@ s.addText("Nội dung trình bày", { placeholder: "title" });
 const agenda = [
   ["Vệ tinh & thông số triển khai", "Chòm sao, tần số, độ cao, chuyển động, năng lượng, vận hành, tuổi thọ, mô hình triển khai"],
   ["Giao tiếp giữa vệ tinh", "Liên kết quang (laser) OISL và mạng mesh trong không gian"],
-  ["Giao tiếp vệ tinh – mặt đất", "Liên kết người dùng/gateway; handover, Doppler, trễ, can nhiễu"],
+  ["Giao tiếp vệ tinh – mặt đất", "Liên kết người dùng/gateway; chuyển giao giữa vệ tinh, can nhiễu"],
   ["Thiết bị thu phát mặt đất", "Leo Nano, Pro, Ultra, ăng-ten hàng không; chip Prometheus; gateway"],
   ["Hạn chế & đánh giá chất lượng", "Tiến độ, mốc FCC, phổ tần, thiên văn, rác vũ trụ; mô phỏng dung lượng"],
 ];
@@ -151,7 +154,7 @@ pres.addSection({ title: "Vệ tinh & triển khai" });
 s = content("Vệ tinh & triển khai", 0);
 s.addText("Kiến trúc tổng thể: ba phân đoạn tích hợp", { placeholder: "title" });
 // Cột trái: kiến trúc (sơ đồ 3 phân đoạn) — cột phải: thử nghiệm thực tế đã đi qua kiến trúc đó
-txt(s, "① Kiến trúc: ba phân đoạn", { x: 0.6, y: 1.35, w: 7.5, h: 0.45, fontSize: 17, bold: true, color: C.text2, valign: "middle" });
+txt(s, "Kiến trúc: ba phân đoạn", { x: 0.6, y: 1.35, w: 7.5, h: 0.45, fontSize: 17, bold: true, color: C.text2, valign: "middle" });
 card(s, 2.35, 1.95, 4.0, 1.35, C.text2);
 txt(s, "Không gian", { x: 2.6, y: 2.05, w: 3.5, h: 0.45, fontSize: 18, bold: true, color: C.background1, valign: "middle" });
 txt(s, "3.232 vệ tinh LEO 590–630 km, liên kết laser tạo mạng mesh", { x: 2.6, y: 2.5, w: 3.5, h: 0.7, fontSize: 13, color: C.background1 });
@@ -170,7 +173,7 @@ s.addShape(pres.shapes.LINE, { x: 5.5, y: 3.3, w: 0.9, h: 1.3, ...link });
 txt(s, "Liên kết gateway\n(băng Ka)", { x: 0.6, y: 3.6, w: 1.75, h: 0.6, fontSize: 12, color: C.accent3, align: "right" });
 txt(s, "Liên kết người dùng\n(băng Ka)", { x: 6.4, y: 3.6, w: 1.75, h: 0.6, fontSize: 12, color: C.accent3 });
 s.addShape(pres.shapes.LINE, { x: 8.45, y: 1.4, w: 0, h: 5.0, line: { color: HEX.accent5, width: 1 } });
-txt(s, "② Kiểm chứng: thử nghiệm đầu – cuối (11/2023)", { x: 8.75, y: 1.35, w: 4.0, h: 0.7, fontSize: 16, bold: true, color: C.text2, valign: "middle" });
+txt(s, "Kiểm chứng: thử nghiệm đầu – cuối (11/2023)", { x: 8.75, y: 1.35, w: 4.0, h: 0.7, fontSize: 16, bold: true, color: C.text2, valign: "middle" });
 [["Cáp quang AWS", "Mặt đất"], ["Gateway (Texas)", "Mặt đất"], ["Vệ tinh", "Không gian"], ["Thiết bị đầu cuối", "Người dùng"]].forEach((f, i) => {
   const y = 2.2 + i * 1.08;
   s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 8.75, y, w: 4.0, h: 0.72, fill: { color: C.background1 }, line: { color: HEX.accent3, width: 1.5 }, rectRadius: 0.08 });
@@ -195,37 +198,42 @@ s.addTable([
 stat(s, "56°B – 56°N", "Vùng phủ liên tục; phần lớn Alaska không được phục vụ", 8.3, 1.4, 4.4);
 stat(s, "578", "Vệ tinh đầu tiên đủ để bắt đầu dịch vụ (5 pha)", 8.3, 3.0, 4.4);
 stat(s, "+4.504", "Gen2 (3.212) + Polar (1.292) được cấp phép 2/2026", 8.3, 4.6, 4.4, C.accent3);
-txt(s, "Bản 2020: 784 @590 km, 1.296 @610 km, 1.156 @630 km = 3.236 VT, 98 mặt phẳng", { x: 0.6, y: 5.0, w: 7.2, h: 0.8, fontSize: 14, color: C.accent4 });
-SRC(s, "Nguồn: [3] DA 24-224 đ.4 tr.2; [1] FCC 20-102 đ.4–5, cth.3, cth.5–6 tr.2; [4] DA 26-553 cth.8 tr.2");
-s.addNotes("Bảng lớp quỹ đạo: [3] đoạn 4 trang 2 ('seven hundred eighty-two satellites at 590 km altitude and 33 degrees inclination...'). Cấu hình 2020: [1] chú thích 3 trang 2. 56°N–56°S: [1] đoạn 4; Alaska: [1] chú thích 5. 578 vệ tinh, 5 pha: [1] đoạn 5. Gen2/Polar: [4] chú thích 8.");
+SRC(s, "Nguồn: [3] DA 24-224 đ.4 tr.2; [1] FCC 20-102 đ.4–5, cth.5–6 tr.2; [4] DA 26-553 cth.8 tr.2");
+s.addNotes("Bảng lớp quỹ đạo: [3] đoạn 4 trang 2 ('seven hundred eighty-two satellites at 590 km altitude and 33 degrees inclination...'). 56°N–56°S: [1] đoạn 4; Alaska: [1] chú thích 5. 578 vệ tinh, 5 pha: [1] đoạn 5. Gen2/Polar: [4] chú thích 8.");
 
 // ---- 5. Frequencies
 s = content("Vệ tinh & triển khai", 0);
 s.addText("Tần số: băng Ka (17,7–30 GHz), bổ sung băng V", { placeholder: "title" });
+// Bảng chỉ gồm các loại liên kết băng Ka (cùng một chủ đề); băng V tách thành dải riêng bên dưới
+const lbl = (a, b) => [{ text: a, options: { bold: true, color: HEX.dk2, breakLine: true } }, { text: b, options: { fontSize: 11, color: HEX.accent4 } }];
 s.addTable([
-  head(["Liên kết", "Xuống (vũ trụ → Trái Đất)", "Lên (Trái Đất → vũ trụ)"]),
-  ["Khách hàng", "17,7–18,6* ; 18,8–19,3 ; 19,7–20,2 GHz", "28,5–29,1 ; 29,5–30,0 GHz"],
-  ["Gateway", "19,3–20,2 GHz", "27,5–28,5 ; 29,1–30,0 GHz"],
-  ["TT&C", "19,25–19,4 GHz", "27,5–28,05 GHz (3 đoạn con)"],
-  ["Băng V (2026)", "37,5–42,5* GHz", "47,2–52,4 GHz"],
-], tblStyle(null, [2.0, 3.6, 3.2], 0.6, 1.5, { fontSize: 15, rowH: 0.62 }));
-txt(s, "* 17,7–17,8 GHz và 42,0–42,5 GHz chỉ dùng ngoài lãnh thổ Mỹ", { x: 0.6, y: 4.75, w: 8.8, h: 0.35, fontSize: 12, italic: true, color: C.accent4 });
-card(s, 9.8, 1.5, 2.9, 4.9);
-txt(s, "Ràng buộc", { x: 10.05, y: 1.65, w: 2.5, h: 0.4, fontSize: 18, bold: true, color: C.text2 });
+  head(["Loại liên kết (băng Ka)", "Đường xuống (vệ tinh → mặt đất)", "Đường lên (mặt đất → vệ tinh)"]),
+  [{ text: lbl("Liên kết người dùng", "vệ tinh ↔ ăng-ten khách hàng (Leo Nano / Pro / Ultra)") }, "17,7–18,6*  ·  18,8–19,3\n19,7–20,2 GHz", "28,5–29,1  ·  29,5–30,0 GHz"],
+  [{ text: lbl("Liên kết gateway", "vệ tinh ↔ trạm mặt đất nối Internet / AWS") }, "19,3–20,2 GHz", "27,5–28,5  ·  29,1–30,0 GHz"],
+  [{ text: lbl("Điều khiển (TT&C)", "đo xa, bám, gửi lệnh; không chở dữ liệu người dùng") }, "19,25–19,4 GHz", "27,5–28,05 GHz (3 đoạn con)"],
+], tblStyle(null, [3.25, 3.0, 2.85], 0.6, Y(1.65), { fontSize: 14, rowH: [0.5, 0.85, 0.75, 0.75].map(H) }));
+// Dải băng V
+card(s, 0.6, Y(4.75), 9.1, H(1.05), "FBF1EA");
+s.addShape(pres.shapes.RECTANGLE, { x: 0.6, y: Y(4.75), w: 0.08, h: H(1.05), fill: { color: RED }, line: { color: RED } });
+txt(s, [{ text: "MỞ RỘNG 2026 — BĂNG V", options: { bold: true, color: HEX.accent6, fontSize: 15 } }, { text: "   FCC cấp thêm cho hệ thống Gen1", options: { fontSize: 12, color: HEX.accent4, breakLine: true } },
+  { text: "Xuống: ", options: { bold: true, color: HEX.accent3 } }, { text: "37,5–42,5* GHz        " }, { text: "Lên: ", options: { bold: true, color: HEX.accent3 } }, { text: "47,2–52,4 GHz" }],
+  { x: 0.9, y: Y(4.83), w: 8.6, h: H(0.9), fontSize: 14, valign: "middle" });
+txt(s, "* 17,7–17,8 GHz và 42,0–42,5 GHz chỉ dùng ngoài lãnh thổ Mỹ. Dịch vụ: vệ tinh cố định (FSS) trên toàn băng; thêm vệ tinh di động (MSS) ở 19,7–20,2 / 29,5–30,0 GHz; đường tiếp sóng cho MSS (feeder link) ở 19,4–19,6 / 29,1–29,5 GHz.", { x: 0.6, y: Y(6.1), w: 9.1, h: H(0.48), fontSize: 11, italic: true, color: C.accent4 });
+card(s, 9.9, Y(1.65), 2.85, H(4.39), "FBF1EA");
+txt(s, "Ràng buộc khi sử dụng", { x: 10.1, y: Y(1.8), w: 2.5, h: H(0.36), fontSize: 15, bold: true, color: C.accent6 });
 s.addText(bullets([
-  "Thứ cấp so với GSO ở nhiều băng → tuân thủ EPFD Điều 22 ITU",
-  "27,5–28,35 GHz thứ cấp so với 5G mmWave (UMFUS)",
-  "Băng thông khả dụng ≈ 2,5 GHz mỗi chiều",
-], 14), { x: 10.05, y: 2.15, w: 2.5, h: 4.1, color: HEX.dk1, valign: "top", margin: 0, isTextBox: true });
-txt(s, "Dịch vụ: FSS trên toàn băng; thêm MSS ở 19,7–20,2 / 29,5–30,0 GHz; feeder MSS 19,4–19,6 / 29,1–29,5 GHz", { x: 0.6, y: 5.3, w: 8.8, h: 0.8, fontSize: 14, color: C.text1 });
+  "Nhiều đoạn băng là \"thứ cấp\" (phải nhường, không được gây nhiễu) so với vệ tinh địa tĩnh GSO → giữ nhiễu tổng (EPFD) dưới giới hạn Điều 22 ITU",
+  "27,5–28,35 GHz thứ cấp so với 5G sóng milimet tại Mỹ (UMFUS)",
+  "Băng thông khả dụng ≈ 2,5 GHz mỗi chiều (bảng thông số Amazon, trích trong [14])",
+], 12.5), { x: 10.1, y: Y(2.3), w: 2.5, h: H(3.6), color: HEX.dk1, valign: "top", margin: 0, isTextBox: true });
 SRC(s, "Nguồn: [1] FCC 20-102 đ.2 tr.1, cth.7 tr.2, đ.13–17 tr.4–5; [4] DA 26-553 cth.7 tr.2; [14] Pachler et al. tr.8");
-s.addNotes("Danh sách băng tần chi tiết theo loại liên kết: [1] chú thích 7 trang 2 (customer links / gateway links / TT&C). FSS và MSS: [1] đoạn 2 trang 1. Băng V: [4] chú thích 7. 2,5 GHz mỗi chiều: [14] slide 8 (bảng Amazon). Bảng trên slide đã gộp các đoạn liền kề; bảng đầy đủ ở báo cáo Bảng 2.2.");
+s.addNotes("Danh sách băng tần chi tiết theo loại liên kết: [1] chú thích 7 trang 2 (customer links / gateway links / TT&C). FSS và MSS: [1] đoạn 2 trang 1. Băng V: [4] chú thích 7. 2,5 GHz mỗi chiều: [14] slide 8 (bảng thông số Amazon). Bảng trên slide đã gộp các đoạn liền kề. Bảng đầy đủ ở báo cáo Bảng 2.2.");
 
 // ---- 6. Motion, energy, ops, lifetime
 s = content("Vệ tinh & triển khai", 0);
 s.addText("Chuyển động, năng lượng, vận hành và tuổi thọ", { placeholder: "title" });
-stat(s, "96,5–97,3 phút", "Chu kỳ quỹ đạo ở 590–630 km (tự tính, Kepler III)", 0.6, 1.3, 3.9);
-stat(s, "≈ 7,5 km/s", "Vận tốc quỹ đạo (tự tính); giữ độ cao ±9 km", 4.7, 1.3, 3.9);
+stat(s, "590–630 km", "Độ cao hoạt động của 4 lớp quỹ đạo", 0.6, 1.3, 3.9);
+stat(s, "±9 km", "Phạm vi giữ quanh độ cao được ấn định", 4.7, 1.3, 3.9);
 stat(s, "7 năm", "Tuổi thọ sứ mệnh mục tiêu", 8.8, 1.3, 3.9, C.accent3);
 const ops = [
   ["Năng lượng", "Pin mặt trời; ắc quy được che chắn Whipple. Công suất chưa công bố"],
@@ -248,7 +256,7 @@ txt(s, "Thải bỏ cuối đời:", { x: 0.6, y: 5.25, w: 2.2, h: 0.5, fontSize
 });
 txt(s, "Đã thực hiện thực tế: hạ quỹ đạo 2 vệ tinh nguyên mẫu từ 5/2024", { x: 0.6, y: 6.05, w: 12, h: 0.4, fontSize: 13, italic: true, color: C.accent4 });
 SRC(s, "Nguồn: [3] đ.4 (độ cao); [11] (±9 km, Hall, Whipple); [7] (pin mặt trời, 100%); [8] (1 Tbps); [2] DA 23-114 đ.9, 20–21; [1] đ.31; [12]");
-s.addNotes("Chu kỳ và vận tốc là tính toán của học viên: T = 2π√(a³/μ), v = √(μ/a), μ = 398600 km³/s², R = 6378 km, h từ [3]. ±9 km, động cơ Hall, tấm chắn Whipple: [11]. Pin mặt trời & tỷ lệ 100%: [7]. 1 Tbps/vệ tinh: [8]. 7 năm: [2] đoạn 9 trang 3 ('targeted mission lifetime of seven years'). 350 km, 400 km ISS: [2] đoạn 21 trang 7. 355 ngày: [1] đoạn 31 trang 9. Hạ quỹ đạo nguyên mẫu: [12].");
+s.addNotes("Độ cao 590–630 km: [3] đoạn 4 trang 2. ±9 km, động cơ Hall, tấm chắn Whipple: [11]. Pin mặt trời & tỷ lệ 100%: [7]. 1 Tbps/vệ tinh: [8]. 7 năm: [2] đoạn 9 trang 3 ('targeted mission lifetime of seven years'). 350 km, 400 km ISS: [2] đoạn 21 trang 7. 355 ngày: [1] đoạn 31 trang 9. Hạ quỹ đạo nguyên mẫu: [12].");
 
 // ---- 7. Deployment chart
 s = content("Vệ tinh & triển khai", 0);
@@ -265,7 +273,18 @@ s.addChart(pres.charts.BAR, [{ name: "Tích lũy", labels: missions, values: cum
 });
 stat(s, "1.616", "Mốc 50% bắt buộc trước 30/7/2026", 9.4, 1.4, 3.3, C.accent6);
 stat(s, "3.232", "Mốc 100% trước 30/7/2029 (giữ nguyên)", 9.4, 2.95, 3.3);
-txt(s, "Tên lửa: Atlas V, Falcon 9, Ariane 64, Vulcan; >200 sứ mệnh trong danh mục. Sản xuất 30 VT/tuần.\n15/11/2026: LV-01 mất 40 VT; 24/11/2026: LE-04 phóng thêm 36 VT.", { x: 9.4, y: 4.55, w: 3.3, h: 2.2, fontSize: 13 });
+card(s, 9.2, Y(4.3), 3.55, H(2.22));
+[
+  ["Tên lửa", "Atlas V, Falcon 9, Ariane 64, Vulcan", 0.52],
+  ["Danh mục", "> 200 sứ mệnh phóng", 0.36],
+  ["Sản xuất", "30 vệ tinh / tuần", 0.36],
+  ["Sự cố", "LV-01 mất 40 VT (15/11)", 0.36],
+  ["Gần nhất", "LE-04 thêm 36 VT (24/11)", 0.36],
+].reduce((y, r, i) => {
+  txt(s, r[0], { x: 9.4, y: Y(y), w: 0.95, h: H(r[2]), fontSize: 12, bold: true, color: C.text2, valign: "middle" });
+  txt(s, r[1], { x: 10.35, y: Y(y), w: 2.3, h: H(r[2]), fontSize: 12, color: i === 3 ? C.accent6 : C.text1, valign: "middle" });
+  return y + r[2] + 0.04;
+}, 4.4);
 SRC(s, "Nguồn: [13] cập nhật 9/12/2026, danh sách sứ mệnh (tổng 432 do học viên cộng; biểu đồ chỉ tính sứ mệnh thành công); [1] đ.67b tr.23; [4] đ.3 tr.2, cth.36 tr.5");
 s.addNotes("Số vệ tinh mỗi lần phóng: [13] trang Mission updates (danh sách Previous missions). Tổng 432 là phép cộng của học viên từ 15 sứ mệnh thành công (14 sứ mệnh đầu 396 VT + LE-04 ngày 24/11/2026 thêm 36 VT), khớp câu 'more than 400 satellites' trong [13] cập nhật 9/12/2026. Sứ mệnh 15 LV-01 (15/11/2026) mất 40 VT nên không tính vào biểu đồ. Mốc 50%/100%: [1] đoạn 67b trang 23; 1.616 vệ tinh: [4] đoạn 3 trang 2. 30 vệ tinh/tuần: [4] chú thích 36 trang 5. Sự cố Vulcan: [13] Editor's note.");
 
@@ -277,14 +296,19 @@ stat(s, "100 Gbps", "Tốc độ đã đạt trên quỹ đạo (11/2023)", 0.6,
 stat(s, "~1.000 km", "Khoảng cách duy trì liên kết khi thử", 3.7, 1.3, 3.0);
 stat(s, "2.600 km", "Khoảng cách thiết kế tối đa", 6.8, 1.3, 3.0);
 stat(s, "25.000 km/h", "Vận tốc tương đối giữa 2 vệ tinh", 9.9, 1.3, 3.0);
-card(s, 0.6, 3.05, 6.0, 3.6);
+card(s, 0.6, 3.05, 6.0, 2.15);
 txt(s, "Giải pháp", { x: 0.85, y: 3.2, w: 5.5, h: 0.4, fontSize: 18, bold: true, color: C.text2 });
 s.addText(bullets([
   "Laser hồng ngoại; nhiều đầu cuối quang trên mỗi vệ tinh",
   "Thiết kế nội bộ, tối ưu tốc độ, chi phí, độ tin cậy",
   "Truyền nhanh hơn cáp quang ~30% cùng quãng đường (ước tính của Amazon)",
   "Phục vụ đại dương, vùng cực, vùng xa không có gateway",
-], 14), { x: 0.85, y: 3.7, w: 5.5, h: 2.8, color: HEX.dk1, margin: 0, valign: "top", isTextBox: true });
+], 13), { x: 0.85, y: 3.62, w: 5.5, h: 1.5, color: HEX.dk1, margin: 0, valign: "top", isTextBox: true });
+// Sơ đồ liên kết laser giữa 2 vệ tinh
+[["VỆ TINH A", 0.7], ["VỆ TINH B", 4.9]].forEach((v) => s.addText(v[0], { x: v[1], y: Y(5.5), w: 1.5, h: H(0.55), shape: pres.shapes.ROUNDED_RECTANGLE, rectRadius: 0.08, fill: { color: NAVY }, line: { color: NAVY }, color: "FFFFFF", bold: true, fontSize: 13, align: "center", valign: "middle", margin: 0 }));
+s.addShape(pres.shapes.LINE, { x: 2.25, y: Y(5.775), w: 2.6, h: 0, line: { color: RED, width: 3, beginArrowType: "triangle", endArrowType: "triangle" } });
+txt(s, "laser hồng ngoại · 100 Gbps", { x: 2.25, y: Y(5.38), w: 2.6, h: H(0.35), fontSize: 12, bold: true, color: C.accent2, align: "center", valign: "middle" });
+txt(s, "~1.000 km, tối đa 2.600 km", { x: 2.25, y: Y(5.85), w: 2.6, h: H(0.35), fontSize: 11, color: C.accent4, align: "center", valign: "middle" });
 s.addChart(pres.charts.BAR, [{ name: "Thông lượng", labels: ["Không ISL", "ISL 20 Gbps"], values: [41.4, 53.4] }], {
   x: 6.9, y: 3.05, w: 5.8, h: 3.6, barDir: "bar", chartColors: [HEX.accent4, HEX.accent3], invertedColors: [HEX.accent4],
   showValue: true, dataLabelPosition: "outEnd", dataLabelFontSize: 12, dataLabelColor: HEX.dk1, dataLabelFontFace: "+mn-lt", dataLabelFormatCode: "0.0\" Tbps\"",
@@ -293,76 +317,80 @@ s.addChart(pres.charts.BAR, [{ name: "Thông lượng", labels: ["Không ISL", "
   showTitle: true, title: "Mô phỏng MIT: thông lượng chòm sao đầy đủ", titleFontSize: 13, titleColor: HEX.dk2, titleFontFace: "+mn-lt",
 });
 SRC(s, "Nguồn: [6] Amazon OISL 14/12/2023; [10] (vùng không có gateway); [14] Pachler et al. tr.11–12 (ISL 20 Gbps là giả định của tác giả)");
-s.addNotes("Mọi số liệu OISL lấy từ [6]: '100 Gbps links over a distance of nearly 621 miles (1,000 kilometers)', 'distances of up to 1,616 miles (2,600 km)', 'speeds of up to 15,534 miles per hour (25,000 km per hour)', 'approximately 30% faster'. Biểu đồ: [14] slide 11–12 (41,4 vs 53,4 Tbps).");
+s.addNotes("Mọi số liệu OISL lấy từ [6]: '100 Gbps links over a distance of nearly 621 miles (1,000 kilometers)', 'distances of up to 1,616 miles (2,600 km)', 'speeds of up to 15,534 miles per hour (25,000 km per hour)', 'approximately 30% faster', 'multiple optical terminals to connect many satellites at a time'. Biểu đồ: [14] slide 11–12 (41,4 vs 53,4 Tbps; ISL 20 Gbps là giá trị giả định của tác giả).\n\nLIÊN HỆ BÀI GIẢNG (phần suy luận, không phải số liệu công bố): Bài giảng 04 tr.20–21 (FSO, line-of-sight): OISL là laser không gian tự do điểm–điểm. Mỗi vệ tinh xử lý điện tử bằng chip Prometheus tới 1 Tbps [8], nên có chuyển đổi quang–điện tại mỗi nút, khác lightpath trong suốt kiểu gán bước sóng RWA. Amazon không công bố bước sóng OISL trong các nguồn đã dùng.");
 
 // ---- 9. Ground link
 s = content("Giao tiếp", 2);
 s.addText("Giao tiếp vệ tinh – mặt đất", { placeholder: "title" });
-stat(s, "35°", "Góc ngẩng tối thiểu (Starlink/OneWeb: 25°)", 0.6, 1.3, 3.0, C.accent3);
-stat(s, "> 300", "Trạm gateway đang xây dựng toàn cầu", 3.7, 1.3, 3.0);
-stat(s, "≈ 2–3,4 ms", "Trễ truyền một chiều vệ tinh ↔ mặt đất (tự tính)", 6.8, 1.3, 3.0);
-stat(s, "30–50 ms", "RTT truy nhập LEO theo yêu cầu 3GPP", 9.9, 1.3, 3.0);
-const gl = [
-  ["Liên kết khách hàng", "Băng Ka riêng cho người dùng; ăng-ten mảng pha song công"],
-  ["Liên kết gateway", "Đoạn băng Ka riêng; 2 ăng-ten gateway trên mỗi vệ tinh"],
-  ["TT&C", "Kênh đo xa – điều khiển riêng 19,25–19,4 / 27,5–28,05 GHz"],
-  ["Mạng lõi", "Gateway → PoP → Internet / AWS (Direct Connect, Transit Gateway)"],
-];
-gl.forEach((g, i) => {
-  const y = 3.1 + i * 0.9;
-  card(s, 0.6, y, 12.1, 0.75);
-  txt(s, g[0], { x: 0.85, y, w: 3.0, h: 0.75, fontSize: 15, bold: true, color: C.text2, valign: "middle" });
-  txt(s, g[1], { x: 3.9, y, w: 8.6, h: 0.75, fontSize: 14, valign: "middle" });
+stat(s, "35°", "Góc ngẩng tối thiểu (Starlink/OneWeb: 25°)", 0.6, 1.3, 3.9, C.accent3);
+stat(s, "> 300", "Trạm gateway đang xây dựng toàn cầu", 4.7, 1.3, 3.9);
+stat(s, "2", "Ăng-ten gateway trên mỗi vệ tinh", 8.8, 1.3, 3.9);
+// Bảng chỉ gồm các loại liên kết vô tuyến; mạng lõi mặt đất tách thành dải riêng bên dưới
+s.addTable([
+  head(["Liên kết", "Thiết bị mặt đất", "Vai trò / đặc điểm"]),
+  [{ text: "Người dùng", options: { bold: true, color: HEX.dk2 } }, "Ăng-ten mảng pha Leo Nano / Pro / Ultra", "Chở dữ liệu Internet; lái chùm điện tử để bám vệ tinh"],
+  [{ text: "Gateway", options: { bold: true, color: HEX.dk2 } }, "Trạm gateway mặt đất", "Chở dữ liệu giữa vệ tinh và mạng cáp quang của Amazon"],
+  [{ text: "TT&C", options: { bold: true, color: HEX.dk2 } }, "Trạm TT&C", "Đo xa, bám, gửi lệnh; không chở dữ liệu người dùng"],
+], tblStyle(null, [1.45, 3.0, 3.7], 0.6, Y(3.05), { fontSize: 13, rowH: [0.42, 0.6, 0.6, 0.6].map(H) }));
+card(s, 0.6, Y(5.45), 8.15, H(0.98), "FBF1EA");
+s.addShape(pres.shapes.RECTANGLE, { x: 0.6, y: Y(5.45), w: 0.08, h: H(0.98), fill: { color: RED }, line: { color: RED } });
+txt(s, [
+  { text: "MẠNG LÕI MẶT ĐẤT   ", options: { bold: true, color: HEX.accent6, fontSize: 14 } },
+  { text: "Gateway → cáp quang toàn cầu → AWS edge gần nhất → Internet / đám mây", options: { breakLine: true } },
+  { text: "Doanh nghiệp: ", options: { bold: true, color: HEX.accent3 } }, { text: "Direct to AWS qua AWS Transit Gateway hoặc Direct Connect Gateway" },
+], { x: 0.85, y: Y(5.5), w: 7.8, h: H(0.88), fontSize: 13, valign: "middle" });
+// Sơ đồ luồng dữ liệu
+[["THIẾT BỊ NGƯỜI DÙNG", NAVY], ["VỆ TINH LEO", HEX.accent3], ["GATEWAY → AWS EDGE", NAVY]].forEach((b, i) => {
+  const y = 3.1 + i * 0.98;
+  s.addText(b[0], { x: 9.35, y: Y(y), w: 2.9, h: H(0.6), shape: pres.shapes.ROUNDED_RECTANGLE, rectRadius: 0.06, fill: { color: b[1] }, line: { color: b[1] }, color: "FFFFFF", bold: true, fontSize: 12, align: "center", valign: "middle", margin: 0 });
+  if (i < 2) {
+    s.addShape(pres.shapes.LINE, { x: 10.8, y: Y(y + 0.62), w: 0, h: H(0.34), line: { color: HEX.accent3, width: 2, beginArrowType: "triangle", endArrowType: "triangle" } });
+    txt(s, i === 0 ? "liên kết người dùng (Ka)" : "liên kết gateway (Ka)", { x: 10.9, y: Y(y + 0.62), w: 2.2, h: H(0.34), fontSize: 10.5, bold: true, color: C.accent3, valign: "middle" });
+  }
 });
-SRC(s, "Nguồn: [14] tr.5–8; [10]; [15] tr.5; [1] cth.7 tr.2; [5]; [9]. Trễ: tính theo khoảng cách nghiêng ở 590–630 km, góc ngẩng 35°–90°");
-s.addNotes("Góc ngẩng 35° và 2 ăng-ten gateway: [14] slide 8 (bảng Amazon). >300 gateway: [10]. RTT 30–50 ms: [15] trang 5. Trễ 2,0–3,4 ms: học viên tự tính d = √((R+h)² − R²cos²ε) − R·sinε, chia cho c. Gateway/TT&C/mạng toàn cầu: [5]. Direct to AWS: [9].");
+txt(s, "Sơ đồ luồng dữ liệu vệ tinh – mặt đất", { x: 9.1, y: Y(5.78), w: 3.4, h: H(0.35), fontSize: 11, italic: true, color: C.accent4, align: "center" });
+SRC(s, "Nguồn: [14] tr.5–8 (35°, 2 ăng-ten); [10] (> 300 gateway, cáp quang → AWS edge); [1] đ.4, cth.7 tr.2; [5]; [9] (Direct to AWS)");
+s.addNotes("Góc ngẩng 35° và 2 ăng-ten gateway: [14] slide 8 (bảng Amazon). >300 gateway: [10]. Gateway nối mạng cáp quang toàn cầu tới vị trí AWS gần nhất rồi ra Internet: [10] ('each of which uses our global fiber network to reach the nearest AWS edge location'). Gateway/TT&C/mạng toàn cầu: [5]; trạm TT&C: [1] đoạn 4. Mảng pha lái chùm điện tử: [9], [10]. Direct to AWS: [9] ('connect directly to their cloud workloads using an AWS Transit Gateway or AWS Direct Connect Gateway').");
 
 // ---- 10. Motion issues
 s = content("Giao tiếp", 2);
 s.addText("Vấn đề khi vệ tinh chuyển động và cách giải quyết", { placeholder: "title" });
 const issues = [
-  ["Handover định kỳ", "Vệ tinh chỉ ở trên 35° khoảng 3,5 phút mỗi lượt (tự tính); nguyên mẫu: cửa sổ 30–120 s", "Ăng-ten mảng pha lái chùm điện tử, không bộ phận chuyển động; hand-off giữa vệ tinh cả khi bay 933 km/h"],
-  ["Dịch Doppler", "≈ ±340–380 kHz đường xuống, ±535–565 kHz đường lên Ka (tự tính); ngưỡng bù 480 kHz", "Quỹ đạo dự đoán được + vị trí thiết bị → bù Doppler trước; chia sẻ ephemeris"],
-  ["Trễ biến thiên", "Khoảng cách nghiêng thay đổi liên tục; chênh lệch trễ tâm – rìa ô", "Quỹ đạo thấp; định tuyến qua laser và gateway dày đặc"],
-  ["Can nhiễu", "LEO đi ngang tia GSO; sự kiện thẳng hàng với NGSO khác (Starlink…)", "Giới hạn EPFD Điều 22 + Nghị quyết 76/85 ITU; chia phổ khi có in-line event (§25.261)"],
+  ["Chuyển giao giữa các vệ tinh", "Vệ tinh và người dùng chuyển động tương đối liên tục, thiết bị phải chuyển kết nối từ vệ tinh này sang vệ tinh khác [10]. Thử nghiệm 2023: mỗi cửa sổ liên lạc với vệ tinh nguyên mẫu chỉ khoảng 30–120 giây [7].", "Ăng-ten mảng pha không có bộ phận chuyển động [9], [10]; ăng-ten hàng không chuyển giao liền mạch giữa các vệ tinh kể cả khi máy bay bay 933 km/h [10]."],
+  ["Can nhiễu", "Vệ tinh LEO đi qua giữa trạm mặt đất và vệ tinh GSO; sự kiện thẳng hàng (in-line event) với hệ thống NGSO khác [1].", "Tuân thủ giới hạn EPFD Điều 22 và Nghị quyết 76/85 ITU [1]; chia phổ trong thời gian xảy ra in-line event theo §25.261 [1]; bắt buộc chia sẻ dữ liệu quỹ đạo (ephemeris) [1]."],
 ];
 issues.forEach((it, i) => {
-  const x = 0.6 + (i % 2) * 6.15, y = 1.35 + Math.floor(i / 2) * 2.75;
-  card(s, x, y, 5.95, 2.55);
-  circleNum(s, i + 1, x + 0.2, y + 0.2, 0.45);
-  txt(s, it[0], { x: x + 0.8, y: y + 0.18, w: 4.9, h: 0.5, fontSize: 18, bold: true, color: C.text2, valign: "middle" });
-  txt(s, [{ text: "Vấn đề: ", options: { bold: true, color: HEX.accent6 } }, { text: it[1] }], { x: x + 0.25, y: y + 0.8, w: 5.5, h: 0.8, fontSize: 13 });
-  txt(s, [{ text: "Giải pháp: ", options: { bold: true, color: HEX.accent3 } }, { text: it[2] }], { x: x + 0.25, y: y + 1.6, w: 5.5, h: 0.85, fontSize: 13 });
+  const x = 0.6 + i * 6.15, y = Y(1.7);
+  card(s, x, y, 5.95, 4.4);
+  circleNum(s, i + 1, x + 0.25, y + 0.25, 0.5);
+  txt(s, it[0], { x: x + 0.95, y: y + 0.25, w: 4.8, h: 0.5, fontSize: 20, bold: true, color: C.text2, valign: "middle" });
+  txt(s, [{ text: "Vấn đề: ", options: { bold: true, color: HEX.accent6 } }, { text: it[1] }], { x: x + 0.3, y: y + 1.0, w: 5.35, h: 1.65, fontSize: 16 });
+  txt(s, [{ text: "Giải pháp: ", options: { bold: true, color: HEX.accent3 } }, { text: it[2] }], { x: x + 0.3, y: y + 2.65, w: 5.35, h: 1.6, fontSize: 16 });
 });
-SRC(s, "Nguồn: [15] tr.5, 8, 17; [7] (30–120 s); [9], [10] (mảng pha, 933 km/h); [1] đ.13–17, 28, 62, cth.87, đ.46. Số “tự tính”: f_D = (v_r/c)·f, góc ngẩng 35°");
-s.addNotes("Handover định kỳ: suy ra từ thời gian lượt bay ~3,5 phút (học viên tự tính) và cửa sổ 30–120 s ở [7]; yêu cầu thủ tục handover (chuẩn bị, thất bại, không mất dữ liệu): [15] trang 8. Doppler phụ thuộc băng tần và vận tốc tương đối, có thể bù nhờ chuyển động dự đoán được: [15] trang 8; ngưỡng 480 kHz băng Ka: [15] bảng trang 17. Trễ biến thiên: [15] trang 5 và 8. EPFD: [1] đoạn 13–17; Res.76: [1] đoạn 28; in-line event: [1] chú thích 87 trang 12. Ăng-ten không bộ phận chuyển động: [9]; hand-off giữa vệ tinh khi bay 933 km/h: [10]. Cửa sổ 30–120 giây: [7].");
+SRC(s, "Nguồn: [10] (chuyển giao, 933 km/h); [7] (30–120 s); [9]; [1] FCC 20-102 đ.13–17, 28, 60, 62, cth.87 tr.12, đ.46");
+s.addNotes("Chuyển giao: [10] 'It then seamlessly hands off that link from one satellite to another as the aircraft and satellites move relative to each other'; 'no moving parts'. Cửa sổ 30–120 giây: [7] 'Each contact window ranged from approximately 30-120 seconds'. Ultra không bộ phận chuyển động: [9]. EPFD Điều 22: [1] đoạn 13–17; Nghị quyết 85: [1] đoạn 60; Nghị quyết 76: [1] đoạn 28; in-line event: [1] chú thích 87 trang 12 và đoạn 46; ephemeris §25.146: [1] đoạn 62.");
 
 // ---- 11. Terminals
 pres.addSection({ title: "Thiết bị mặt đất" });
 s = content("Thiết bị mặt đất", 3);
 s.addText("Thiết bị thu phát mặt đất", { placeholder: "title" });
-const terms = [
-  ["Leo Nano", "7 × 7 inch", "100 Mbps", "xuống", 0.5],
-  ["Leo Pro", "11 × 11 inch", "400 Mbps", "xuống", 0.8],
-  ["Leo Ultra", "19 × 30 inch", "1 Gbps", "xuống · 400 Mbps lên", 1.25],
-  ["Hàng không", "147 × 76 × 6,6 cm", "1 Gbps", "xuống · 400 Mbps lên", 1.6],
-];
-terms.forEach((t, i) => {
-  const x = 0.6 + i * 3.1;
-  card(s, x, 1.4, 2.85, 3.6);
-  const sq = t[4];
-  s.addShape(pres.shapes.RECTANGLE, { x: x + (2.85 - sq) / 2, y: 1.6 + (1.6 - sq * (i >= 2 ? 0.62 : 1)) / 2, w: sq, h: sq * (i >= 2 ? 0.62 : 1), fill: { color: C.text2 }, line: { color: HEX.accent5, width: 1 } });
-  txt(s, t[0], { x: x + 0.2, y: 3.3, w: 2.45, h: 0.45, fontSize: 18, bold: true, color: C.text2, align: "center" });
-  txt(s, t[2], { x: x + 0.2, y: 3.75, w: 2.45, h: 0.5, fontSize: 24, bold: true, color: C.accent3, align: "center", fontFace: THEME.headFontFace });
-  txt(s, t[3] + "\n" + t[1], { x: x + 0.2, y: 4.25, w: 2.45, h: 0.7, fontSize: 12, color: C.accent4, align: "center" });
-});
+// Ảnh so sánh chính thức Nano / Pro / Ultra (tỉ lệ 1755×684) + thẻ ăng-ten hàng không
+s.addImage({ path: ASSET("leo/terminals-compare.jpg"), x: 0.6, y: Y(1.65), w: 8.75, h: H(8.75 * 684 / 1755) });
+txt(s, "So sánh Leo Nano / Pro / Ultra — ảnh: Amazon Leo Technology [15]", { x: 0.6, y: Y(5.08), w: 8.75, h: H(0.22), fontSize: 9, italic: true, color: C.accent4, align: "center" });
+card(s, 9.9, Y(1.65), 2.85, H(3.4));
+img(s, "aviation.jpg", 10.0, Y(1.75), 2.65, H(1.4));
+txt(s, "Hàng không", { x: 10.0, y: Y(3.22), w: 2.65, h: H(0.4), fontSize: 17, bold: true, color: C.text2, align: "center" });
+txt(s, "1 Gbps", { x: 10.0, y: Y(3.6), w: 2.65, h: H(0.5), fontSize: 24, bold: true, color: C.accent3, align: "center", fontFace: THEME.headFontFace });
+txt(s, "xuống · 400 Mbps lên\n147 × 76 × 6,6 cm", { x: 10.0, y: Y(4.12), w: 2.65, h: H(0.75), fontSize: 12, color: C.accent4, align: "center" });
 s.addText(bullets([
-  "Mảng pha băng Ka điều hướng điện tử; Ultra và ăng-ten hàng không song công, không bộ phận chuyển động",
+  "Mảng pha lái chùm điện tử: đổi độ lệch pha giữa các phần tử để xoay hướng chùm sóng, không cần quay cơ học — bám vệ tinh bay nhanh, chuyển giao liền mạch [9][10]",
   "Chip băng gốc Prometheus (modem 5G + trạm gốc + backhaul vi ba) dùng chung cho terminal, vệ tinh và gateway",
   "Mục tiêu chi phí: < 500 USD (2020); Pro (bản 2023) < 400 USD, < 5 pound",
-], 14), { x: 0.6, y: 5.2, w: 12.1, h: 1.6, color: HEX.dk1, margin: 0, valign: "top", isTextBox: true });
-SRC(s, "Nguồn: [5] (Nano/Pro/Ultra); [8] (kích thước Ultra 2023, Prometheus, chi phí); [9] (Ultra song công); [10] (ăng-ten hàng không). Hình vẽ tương đối, không theo tỷ lệ chính xác");
-s.addNotes("Nano 7×7 inch 100 Mbps, Pro 11×11 inch 400 Mbps, Ultra 1 Gbps xuống / 400 Mbps lên: [5]. Kích thước 19×30 inch: [8] (bản thiết kế 2023, tên cũ 'high-bandwidth'). Prometheus: [8]. Ultra full-duplex, không bộ phận chuyển động: [9]. Ăng-ten hàng không 147×76×6,6 cm: [10].");
+], 13), { x: 0.6, y: Y(5.38), w: 9.0, h: H(1.2), color: HEX.dk1, margin: 0, valign: "top", isTextBox: true });
+img(s, "chip.jpg", 10.05, Y(5.15), 2.65, H(1.2));
+txt(s, "Chip Prometheus — ảnh: Amazon [8]", { x: 10.05, y: Y(6.37), w: 2.65, h: H(0.2), fontSize: 9, italic: true, color: C.accent4 });
+SRC(s, "Nguồn: [15] (Nano/Pro/Ultra: kích thước, khối lượng, tốc độ); [8] (Prometheus, chi phí); [9] (Ultra song công); [10] (ăng-ten hàng không)");
+s.addNotes("Ảnh so sánh và thông số Nano 7x7 inch/2,2 lbs/100 Mbps, Pro 11x11 inch/5,3 lbs/400 Mbps, Ultra 20x30x1,9 inch/43,0 lbs/1 Gbps xuống, 400 Mbps lên: [15] leo.amazon.com/technology (truy cập 11/12/2026). Lưu ý: bản thiết kế Ultra năm 2023 trong [8] là 19x30 inch; số 20x30x1,9 inch là thông số hiện hành trên trang sản phẩm. Prometheus: [8]. Ultra full-duplex, không bộ phận chuyển động: [9]. Ăng-ten hàng không 147x76x6,6 cm: [10]. Cơ chế mảng pha: mặt ăng-ten gồm nhiều phần tử bức xạ nhỏ; chip điều khiển độ lệch pha cấp cho từng phần tử, giao thoa tạo chùm sóng theo hướng mong muốn; đổi pha là đổi hướng chùm ngay, không bộ phận chuyển động [9][10].");
 
 // ---- 12. Quality
 pres.addSection({ title: "Đánh giá" });
@@ -389,19 +417,19 @@ const lim = [
   ["Chậm tiến độ", "432 VT so với 1.616 VT yêu cầu; 1/2026 xin gia hạn 24 tháng"],
   ["Mất ưu tiên phổ", "FCC miễn trừ 6/2026 nhưng VT phóng sau 30/7/2026 mất ưu tiên tối đa đến 3/2028 (hoặc khi đạt 50%)"],
   ["Rủi ro phóng", "Vulcan LV-01 (15/11/2026) mất 40 VT; phụ thuộc nhiều nhà phóng"],
-  ["Thiên văn", "92% VT vận hành sáng hơn giới hạn IAU; cấp sao TB 6,28"],
+  ["Thiên văn", "FCC buộc phối hợp với NSF giảm ảnh hưởng tới quan sát thiên văn, báo cáo hằng năm"],
   ["Rác vũ trụ", "Thải bỏ hỏng 1% → rủi ro va chạm ≈ 1/21; FCC yêu cầu báo cáo bán niên"],
-  ["Vùng phủ & mưa", "Chỉ 56°B–56°N đến khi có Polar; mưa băng Ka cần dự trữ 20–30 dB"],
+  ["Vùng phủ", "Gen1 chỉ phủ 56°B–56°N, phần lớn Alaska chưa được phục vụ; Polar có mốc 100% trước 2/2035"],
 ];
 lim.forEach((l, i) => {
-  const x = 0.6 + (i % 3) * 4.1, y = 1.4 + Math.floor(i / 3) * 2.65;
+  const x = 0.6 + (i % 3) * 4.1, y = Y(1.68) + Math.floor(i / 3) * 2.6;
   card(s, x, y, 3.85, 2.4);
   circleNum(s, i + 1, x + 0.2, y + 0.2, 0.45);
   txt(s, l[0], { x: x + 0.8, y: y + 0.18, w: 2.9, h: 0.5, fontSize: 18, bold: true, color: C.text2, valign: "middle" });
   txt(s, l[1], { x: x + 0.25, y: y + 0.85, w: 3.4, h: 1.4, fontSize: 14 });
 });
-SRC(s, "Nguồn: [4] DA 26-553 đ.8–10, 15; [13]; [16] Mallama et al. tr.1; [2] DA 23-114 đ.9–11, 50; [1] đ.4, cth.5; [15] tr.8");
-s.addNotes("Đơn xin gia hạn 30/1/2026, 180 VT lúc nộp, dự kiến 700 VT: [4] đoạn 8 trang 4. Nguyên nhân chậm: [4] đoạn 9. Mất ưu tiên đến 30/3/2028 (hoặc 30/10/2027): [4] đoạn 15 trang 7. Vulcan: [13]. 92%, cấp sao 6,28, 1.938 quan sát: [16] tóm tắt trang 1 (chưa bình duyệt). Rủi ro 1/42 (0,5%) và 1/21 (1%): [2] đoạn 10 trang 3–4. Mưa 20–30 dB: [15] trang 8.");
+SRC(s, "Nguồn: [4] DA 26-553 đ.8–10, 15, cth.8; [13]; [2] DA 23-114 đ.9–11, 27, 50, 56; [1] đ.4, cth.5");
+s.addNotes("Đơn xin gia hạn 30/1/2026, 180 VT lúc nộp, dự kiến 700 VT: [4] đoạn 8 trang 4. Nguyên nhân chậm: [4] đoạn 9. Mất ưu tiên đến 30/3/2028 (hoặc 30/10/2027): [4] đoạn 15 trang 7. Vulcan: [13]. Thiên văn (phối hợp NSF, báo cáo hằng năm): [2] đoạn 27 trang 9, đoạn 56 trang 13. Rủi ro 1/42 (0,5%) và 1/21 (1%): [2] đoạn 10 trang 3–4. Vùng phủ 56°B–56°N, Alaska: [1] đoạn 4, chú thích 5. Polar 50% trước 10/2/2032, 100% trước 10/2/2035: [4] chú thích 8.");
 
 // ---- 14. Conclusion
 pres.addSection({ title: "Kết luận" });
@@ -419,29 +447,28 @@ concl.forEach((c, i) => {
   txt(s, c[0], { x: 1.55, y, w: 3.3, h: 0.8, fontSize: 19, bold: true, color: C.text2, valign: "middle" });
   txt(s, c[1], { x: 4.9, y, w: 7.8, h: 0.8, fontSize: 16, color: C.text1, valign: "middle" });
 });
-SRC(s, "Nguồn: tổng hợp từ [1]–[16] như các slide trước");
-s.addNotes("Mỗi ý trong kết luận đã có nguồn ở các slide trước: laser [6], Prometheus [8], Ultra [9], AWS [9]; 7 năm [2] đ.9; ≤ 1 năm [11], [12]; 432 [13] cập nhật 9/12/2026, 1.616 [4] đ.3.");
+SRC(s, "Nguồn: tổng hợp từ [1]–[15] như các slide trước");
+s.addNotes("Mỗi ý trong kết luận đã có nguồn ở các slide trước: laser [6], Prometheus [8], Ultra [9], AWS [9]; 7 năm [2] đ.9; ≤ 1 năm [11], [12]; 432 [13] cập nhật 9/12/2026, 1.616 [4] đ.3.\n\nLIÊN HỆ MÔN HỌC (phần suy luận, không phải số liệu công bố): (a) Định tuyến: mesh laser là đồ thị biến thiên theo thời gian nhưng dự đoán được theo quỹ đạo — khác giả định topo tĩnh của OSPF (LSDB, cost, Bài giảng 02 tr.40–42) và RIP (hop count ≤15, tr.67). Amazon KHÔNG công bố dùng BGP/OSPF/RIP; hồ sơ FCC chỉ nêu hệ thống có chức năng 'software-defined network' — chỉ nói ở mức tương đồng kiến trúc SDN (tách mặt phẳng điều khiển/dữ liệu, Bài giảng 05), không khẳng định OpenFlow hay controller tập trung. TT&C là đo xa/bám/điều khiển vệ tinh, không đồng nghĩa kênh southbound SDN. (b) Tầng vật lý kết hợp vô tuyến Ka/V + quang laser (Bài giảng 01 tr.11: Copper/Optical/Radio).");
 
 // ---- 15. References
 s = agendaSlide("Kết luận");
 s.addText("Tài liệu tham khảo", { placeholder: "title" });
 const refs = [
-  "[1] FCC 20-102, Kuiper Order and Authorization, 30/7/2020 – docs.fcc.gov/public/attachments/FCC-20-102A1.pdf",
-  "[2] FCC DA 23-114, Kuiper Orbital Debris Modification, 08/2/2023 – docs.fcc.gov/public/attachments/DA-23-114A1_Rcd.pdf",
-  "[3] FCC DA 24-224, Kuiper Modification (3.232 VT), 08/3/2024 – docs.fcc.gov/public/attachments/DA-24-224A1.pdf",
-  "[4] FCC DA 26-553, Milestone Waiver, 05/6/2026 – docs.fcc.gov/public/attachments/DA-26-553A1.pdf",
-  "[5] Amazon, Everything you need to know about Amazon Leo, 11/2025 – aboutamazon.com/…/what-is-amazon-project-kuiper",
-  "[6] Amazon, Optical mesh network tests, 14/12/2023 – aboutamazon.com/…/amazon-project-kuiper-oisl-space-laser-december-2023-update",
-  "[7] Amazon, Protoflight mission 100% success, 16/11/2023 – aboutamazon.com/…/protoflight-mission-november-2023-update",
-  "[8] Amazon, First look at low-cost customer terminals, 14/3/2023 – aboutamazon.com/…/heres-your-first-look-at-project-kuipers-low-cost-customer-terminals",
-  "[9] Amazon, Leo Ultra antenna & enterprise preview, 24/11/2025 – aboutamazon.com/news/amazon-leo/amazon-leo-satellite-internet-ultra-pro",
-  "[10] Amazon, Gigabit antenna for commercial aviation, 13/4/2026 – aboutamazon.com/news/amazon-leo/amazon-leo-aviation-antenna-gigabit-wifi",
-  "[11] Amazon, Safe, sustainable operations in space, 05/5/2023 – aboutamazon.com/…/amazon-project-kuiper-space-safety",
-  "[12] Amazon, Wrap of prototype mission (deorbit), 23/5/2024 – aboutamazon.com/…/amazon-project-kuiper-deorbit-satellites",
-  "[13] Amazon, Amazon Leo mission updates, cập nhật 9/12/2026 – aboutamazon.com/…/project-kuiper-satellite-rocket-launch-progress-updates",
-  "[14] Pachler, del Portillo, Crawley, Cameron, IEEE ICC Workshops 2021 (MIT DSpace 1721.1/145323); slide NITRD 19/4/2022",
-  "[15] Darwish et al., LEO Satellites in 5G and Beyond Networks, IEEE Access 2022 – arxiv.org/pdf/2110.08654",
-  "[16] Mallama et al. (IAU CPS), Brightness of Amazon Leo Satellites, 12/1/2026 – arxiv.org/pdf/2601.07708",
+  "[1] (Văn bản FCC) FCC 20-102, Kuiper Order and Authorization, 30/7/2020 – docs.fcc.gov/public/attachments/FCC-20-102A1.pdf",
+  "[2] (Văn bản FCC) FCC DA 23-114, Kuiper Orbital Debris Modification, 08/2/2023 – docs.fcc.gov/public/attachments/DA-23-114A1_Rcd.pdf",
+  "[3] (Văn bản FCC) FCC DA 24-224, Kuiper Modification (3.232 VT), 08/3/2024 – docs.fcc.gov/public/attachments/DA-24-224A1.pdf",
+  "[4] (Văn bản FCC) FCC DA 26-553, Milestone Waiver, 05/6/2026 – docs.fcc.gov/public/attachments/DA-26-553A1.pdf",
+  "[5] (Amazon chính thức) Amazon, Everything you need to know about Amazon Leo, 11/2025 – aboutamazon.com/…/what-is-amazon-project-kuiper",
+  "[6] (Amazon chính thức) Amazon, Optical mesh network tests, 14/12/2023 – aboutamazon.com/…/amazon-project-kuiper-oisl-space-laser-december-2023-update",
+  "[7] (Amazon chính thức) Amazon, Protoflight mission 100% success, 16/11/2023 – aboutamazon.com/…/protoflight-mission-november-2023-update",
+  "[8] (Amazon chính thức) Amazon, First look at low-cost customer terminals, 14/3/2023 – aboutamazon.com/…/heres-your-first-look-at-project-kuipers-low-cost-customer-terminals",
+  "[9] (Amazon chính thức) Amazon, Leo Ultra antenna & enterprise preview, 24/11/2025 – aboutamazon.com/news/amazon-leo/amazon-leo-satellite-internet-ultra-pro",
+  "[10] (Amazon chính thức) Amazon, Gigabit antenna for commercial aviation, 13/4/2026 – aboutamazon.com/news/amazon-leo/amazon-leo-aviation-antenna-gigabit-wifi",
+  "[11] (Amazon chính thức) Amazon, Safe, sustainable operations in space, 05/5/2023 – aboutamazon.com/…/amazon-project-kuiper-space-safety",
+  "[12] (Amazon chính thức) Amazon, Wrap of prototype mission (deorbit), 23/5/2024 – aboutamazon.com/…/amazon-project-kuiper-deorbit-satellites",
+  "[13] (Amazon chính thức) Amazon, Amazon Leo mission updates, cập nhật 9/12/2026 – aboutamazon.com/…/project-kuiper-satellite-rocket-launch-progress-updates",
+  "[14] (Bài hội nghị IEEE) Pachler et al., IEEE ICC Workshops 2021, DOI 10.1109/ICCWorkshops50388.2021.9473799; số trang theo slide NITRD 19/4/2022",
+  "[15] (Trang sản phẩm chính thức của Amazon) Amazon, Amazon Leo Technology | Leo Nano, Pro & Ultra – leo.amazon.com/technology (truy cập 11/12/2026)",
 ];
 const refUrls = [
   "https://docs.fcc.gov/public/attachments/FCC-20-102A1.pdf",
@@ -458,11 +485,10 @@ const refUrls = [
   "https://www.aboutamazon.com/news/innovation-at-amazon/amazon-project-kuiper-deorbit-satellites",
   "https://www.aboutamazon.com/news/innovation-at-amazon/project-kuiper-satellite-rocket-launch-progress-updates",
   "https://dspace.mit.edu/handle/1721.1/145323",
-  "https://arxiv.org/pdf/2110.08654",
-  "https://arxiv.org/pdf/2601.07708",
+  "https://leo.amazon.com/technology",
 ];
-s.addText(refs.map((r, i) => ({ text: r, options: { breakLine: i < refs.length - 1, paraSpaceAfter: 2, hyperlink: { url: refUrls[i], tooltip: refUrls[i] } } })), { x: 0.6, y: 1.35, w: 12.1, h: 5.5, fontSize: 12, color: HEX.dk1, margin: 0, valign: "top", isTextBox: true });
-s.addNotes("Bấm trực tiếp vào từng mục [1]–[16] để mở nguồn. Đường dẫn đầy đủ cũng có trong mục Tài liệu tham khảo của báo cáo và tệp Bang_doi_chieu_nguon.md.");
+s.addText(refs.map((r, i) => ({ text: r, options: { breakLine: i < refs.length - 1, paraSpaceAfter: 2, hyperlink: { url: refUrls[i], tooltip: refUrls[i] } } })), { x: 0.6, y: 1.35, w: 12.1, h: 5.5, fontSize: 11.5, color: HEX.dk1, margin: 0, valign: "top", isTextBox: true });
+s.addNotes("Bấm trực tiếp vào từng mục [1]–[15] để mở nguồn. Đường dẫn đầy đủ cũng có trong mục Tài liệu tham khảo của báo cáo và tệp Bang_doi_chieu_nguon.md.");
 
 (async () => {
   const out = process.argv[2];

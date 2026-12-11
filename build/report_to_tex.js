@@ -159,8 +159,8 @@ Học phần: Mạng thế hệ mới (Next Generation Network)\par
 \textit{(tên cũ: Project Kuiper)}\par
 \vspace{3cm}
 \begin{tabular}{@{}l@{}}
-Giảng viên hướng dẫn: ......................................\\[4pt]
-Học viên thực hiện: ........................................\\[4pt]
+Giảng viên hướng dẫn: Trương Thị Diệu Linh\\[4pt]
+Học viên thực hiện: Trần Văn Hậu\\[4pt]
 Mã số học viên: .............................................
 \end{tabular}
 \vfill
