@@ -9,12 +9,13 @@ let captured = null;
 class Node { constructor(o) { this.o = o === undefined ? {} : o; } }
 const consts = new Proxy({}, { get: (_, k) => String(k) });
 const mock = {
-  Document: class extends Node { constructor(o) { super(o); captured = o.sections[0].children; } },
+  Document: class extends Node { constructor(o) { super(o); captured = [...o.sections[0].children, "SECTION2", ...o.sections[1].children]; } },
   Packer: { toBuffer: () => new Promise(() => {}) },
   Paragraph: class Paragraph extends Node {}, TextRun: class TextRun extends Node {},
   Table: class Table extends Node {}, TableRow: class TableRow extends Node {}, TableCell: class TableCell extends Node {},
   TableOfContents: class TableOfContents extends Node {}, PageBreak: class PageBreak extends Node {},
   Footer: class Footer extends Node {},
+  Tab: class Tab extends Node {}, TabStopType: consts,
   PageNumber: consts, HeadingLevel: consts, AlignmentType: consts, WidthType: consts, ShadingType: consts,
   BorderStyle: consts, LevelFormat: consts,
 };
@@ -50,6 +51,7 @@ const closeList = () => { if (inList) { out.push("\\end{itemize}"); inList = fal
 let started = false;
 
 for (const n of captured) {
+  if (n === "SECTION2") { closeList(); out.push("\\newpage", "\\pagenumbering{arabic}"); continue; }
   if (!started) { if (kind(n) === "TableOfContents") { started = true; out.push("\\tableofcontents"); } continue; }
   if (kind(n) === "Table") {
     closeList();
@@ -148,25 +150,25 @@ const preamble = String.raw`% ==================================================
 % ---------------- TRANG BÌA ----------------
 \begin{titlepage}
 \centering
-{\bfseries BỘ GIÁO DỤC VÀ ĐÀO TẠO\par}
-{\bfseries [TÊN TRƯỜNG / VIỆN]\par}
+{\bfseries ĐẠI HỌC BÁCH KHOA HÀ NỘI\par}
+\vspace{4.2cm}
+{\fontsize{22}{28}\selectfont\bfseries BÁO CÁO ĐỀ TÀI\par}
+\vspace{0.6cm}
+{\fontsize{15}{20}\selectfont\bfseries Giải pháp kỹ thuật của hệ thống vệ tinh băng rộng Amazon Leo\par}
+\vspace{0.9cm}
+\vspace{1.4cm}
+{\raggedright\leftskip=7.62cm\bfseries TRẦN VĂN HẬU – 20262405M\par
+\vspace{2pt}BÙI VIỆT HOÀNG – 20262408M\par}
 \vspace{3cm}
-{\fontsize{16}{20}\selectfont\bfseries BÁO CÁO CHUYÊN ĐỀ\par}
-Học phần: Mạng thế hệ mới (Next Generation Network)\par
-\vspace{1cm}
-{\fontsize{18}{24}\selectfont\bfseries GIẢI PHÁP KỸ THUẬT CỦA HỆ THỐNG\\ VỆ TINH BĂNG RỘNG AMAZON LEO\par}
-\vspace{4pt}
-\textit{(tên cũ: Project Kuiper)}\par
-\vspace{3cm}
-\begin{tabular}{@{}l@{}}
-Giảng viên hướng dẫn: Trương Thị Diệu Linh\\[4pt]
-Học viên thực hiện: Trần Văn Hậu\\[4pt]
-Mã số học viên: .............................................
+\begin{tabular}{@{}p{5cm}l@{}}
+\textbf{Giảng viên:} & Trương Thị Diệu Linh\\[10pt]
+\textbf{Học phần:} & Mạng thế hệ sau (IT4922)\\[10pt]
+\textbf{Trường:} & Công nghệ Thông tin và Truyền thông
 \end{tabular}
 \vfill
-Hà Nội, tháng 11 năm 2026
+{\bfseries HÀ NỘI, 12/2026\par}
 \end{titlepage}
-\setcounter{page}{2}
+\pagenumbering{gobble}
 `;
 
 const tex = preamble + "\n" + out.join("\n") + "\n\n\\end{document}\n";

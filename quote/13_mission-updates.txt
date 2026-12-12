@@ -1,0 +1,132 @@
+Amazon Leo mission updates: Next mission on SpaceX Falcon 9 rocket set for December 19
+Follow along for updates as Amazon Leo launches more than 200 missions to deploy its low Earth orbit satellite internet constellation.
+Written by Amazon Staff
+Published: June 10, 2025
+Updated: December 09, 2026
+4 min read
+Amazon Leo, formerly Project Kuiper, is Amazon’s low Earth orbit satellite network. Its mission is to deliver fast, reliable internet to customers and communities beyond the reach of existing networks, and we began a full-scale deployment of our satellite constellation in April 2025.
+Amazon Leo has launched more than 400 satellites to date since that initial launch, making it the third-largest constellation in orbit. The program now operates one of the largest, most advanced satellite production lines on the planet, and with a launch manifest that includes more than 200 missions, the team is moving quickly to grow the constellation as it prepares to roll out service to customers around the world.
+Everything you need to know about Amazon Leo, Amazon’s satellite broadband network
+Get answers to your questions about how Amazon will provide internet connectivity from space.
+Follow along here for updates on recent and upcoming Amazon Leo missions, and visit leo.amazon.com to learn more and sign up for updates.
+Upcoming missions
+December 19: Leo to launch 24 satellites on Falcon 9 with SpaceX
+Launch of Leo Falcon 4 (LF-04) is targeting Saturday, December 19, during a launch window that opens at 3:53 a.m. EST from Space Launch Complex 40 at Cape Canaveral Space Force Station in Florida, aboard a SpaceX Falcon 9 rocket. The mission will carry 24 satellites to low Earth orbit and will be the fourth of 13 Leo missions on Falcon 9.
+The satellites will deploy at an altitude of approximately 289 miles (465 kilometers) above Earth, and the Amazon Leo team will assume control from our 24-hour mission operations center in Redmond, Washington. Following initial contact and health checks, the team will raise the satellites to their assigned operational altitude of 392 miles (630 kilometers) and fully commission them to begin delivering service to customers.
+Mission No. 17
+Mission name: LF-04 (Leo Falcon 4)
+Launch vehicle: SpaceX Falcon 9
+Launch date/time: Saturday, December 19, 3:53 a.m. EST
+Number of satellites: 24
+Launch site: Space Launch Complex 40, Cape Canaveral Space Force Station
+Previous missions
+Mission No. 16
+Mission name: LE-04 (Leo Europe 4)
+Launch vehicle: Arianespace Ariane 64
+Launch date/time: Tuesday, November 24, 6:14 a.m. EST | 11:14am UTC
+Number of satellites: 36
+Launch site: Guiana Space Centre, Kourou, French Guiana
+01 / 03
+Mission No. 15
+Mission name: LV-01 (Leo Vulcan 1)
+Launch vehicle: United Launch Alliance Vulcan VC6L
+Launch date/time: Sunday, November 15, 12:40 p.m. EST
+Number of satellites: 40
+Launch site: Space Launch Complex-41, Cape Canaveral Space Force Station
+Editor’s note: On Nov. 15, 2026, ULA experienced an anomaly with the Vulcan rocket carrying Leo satellites, and the payload was lost. Amazon released the following statement: There is risk with any launch, and that’s especially true for inaugural missions like LV-01. ULA has been a trusted partner for Amazon, and we believe they’ll learn from this mission and deliver on their long-term plans for Vulcan.
+Mission No. 14
+Mission name: LA-08 (Leo Atlas 8)
+Launch vehicle: ULA Atlas V 551
+Launch date/time: Thursday, July 2, 12:30 a.m. EDT
+Number of satellites: 29
+Launch site: Space Launch Complex-41, Cape Canaveral Space Force Station
+Mission No. 13
+Mission name: LE-03 (Leo Europe 3)
+Launch vehicle: Arianespace Ariane 64
+Launch date/time: Wednesday, June 17, 5:51 a.m. PDT | 12:51 p.m. UTC
+Number of satellites: 36
+Launch site: Guiana Space Centre, Kourou, French Guiana
+Mission No. 12
+Mission name: LA-07 (Leo Atlas 7)
+Launch vehicle: ULA Atlas V 551
+Launch date/time: Friday, May 29, 7:53 p.m. EDT
+Number of satellites: 29
+Launch site: Space Launch Complex-41, Cape Canaveral Space Force Station
+Mission No. 11
+Mission name: LE-02 (Leo Europe 2)
+Launch vehicle: Arianespace Ariane 64
+Launch date/time: Thursday, April 30, 1:57 a.m. PDT | 8:57 a.m. UTC
+Number of satellites: 32
+Launch site: Guiana Space Centre, Kourou, French Guiana
+Mission No. 10
+Mission name: LA-06 (Leo Atlas 6)
+Launch vehicle: ULA Atlas V 551
+Launch date/time: Monday, April 27, 8:52 p.m. EDT
+Number of satellites: 29
+Launch site: Space Launch Complex-41, Cape Canaveral Space Force Station
+Mission No. 9
+Mission name: LA-05 (Leo Atlas 5)
+Launch vehicle: ULA Atlas V 551
+Launch date/time: Saturday, April 4, 2026, 1:46 a.m. EDT
+Number of satellites: 29
+Launch site: Space Launch Complex-41, Cape Canaveral Space Force Station
+15 photos from Project Kuiper's first launch of low Earth orbit satellites
+Check out scenes from Project Kuiper’s first mission, including during launch and inside Mission Control as the first spacecraft in our satellite internet constellation began operating in space.
+Mission No. 8
+Mission name: Leo Europe 1 (LE-01)
+Launch vehicle: Arianespace Ariane 64
+Launch date/time: Thursday, February 12, 2026, 8:45 a.m. PST | 4:45 p.m. UTC on Thursday, February 12
+Number of satellites: 32
+Launch site: Guiana Space Centre, Kourou, French Guiana
+Mission No. 7
+Mission name: LA-04 (Leo Atlas 4)
+Launch vehicle: ULA Atlas V 551
+Launch date/time: Tuesday, December 16, 2025, 3:28 a.m. EST
+Number of satellites: 27
+Launch site: Space Launch Complex-41, Cape Canaveral Space Force Station
+Mission No. 6
+Mission name: KF-03 (Kuiper Falcon 3)
+Launch vehicle: SpaceX Falcon 9
+Launch date/time: Monday, October 13, 2025, 9:58 p.m. EDT
+Number of satellites: 24
+Launch site: Space Launch Complex 40, Cape Canaveral Space Force Station
+Mission No. 5
+Mission name: KA-03 (Kuiper Atlas 3)
+Launch vehicle: ULA Atlas V 551
+Launch date: Thursday, September 25, 2025, 8:09 a.m. EDT
+Number of satellites: 27
+Launch site: Space Launch Complex-41, Cape Canaveral Space Force Station
+Mission No. 4
+Mission name: KF-02 (Kuiper Falcon 2)
+Launch vehicle: SpaceX Falcon 9
+Launch date/time: Monday, August 11, 2025, 8:35 a.m. EDT
+Number of satellites: 24
+Launch site: Space Launch Complex 40, Cape Canaveral Space Force Station
+Mission No. 3
+Mission name: KF-01 (Kuiper Falcon 1)
+Launch vehicle: SpaceX Falcon 9
+Launch date/time: Wednesday, July 16, 2025, 2:30 a.m. EDT
+Number of satellites: 24
+Launch site: Space Launch Complex 40, Cape Canaveral Space Force Station
+Mission No. 2
+Mission name: KA-02 (Kuiper Atlas 2)
+Launch vehicle: ULA Atlas V 551
+Launch date/time: Monday, June 23, 2025, 6:54 a.m. EDT
+Number of satellites: 27
+Launch site: Space Launch Complex-41, Cape Canaveral Space Force Station
+Mission No. 1
+Mission name: KA-01 (Kuiper Atlas 1)
+Launch vehicle: ULA Atlas V 551
+Launch date/time: Monday, April 28, 2025, 7:01 p.m. EDT
+Number of satellites: 27
+Launch site: Space Launch Complex-41, Cape Canaveral Space Force Station
+If you’re interested in joining the team, explore our open roles.
+Learn more about Amazon Leo.
+On November 13, 2025, Project Kuiper was renamed as Amazon Leo. Please note that missions prior to that date use the earlier code name for the program.
+Update: This article was originally published on June 10, 2025. It was updated on December 9, 2026, to reflect the latest launch information.
+Trending news and stories
+Introducing Amazon Ergo
+AWS re:Invent 2026: AI innovations, AWS news and launches
+Amazon Leo adds Relativity Space to its launch lineup with 70+ Terran R launches
+Amazon’s Thank My Driver feature: How it works and how you can show appreciation this holiday season
+Related Tags

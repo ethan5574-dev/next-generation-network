@@ -21,7 +21,7 @@ Số nguồn [n] trùng với danh mục Tài liệu tham khảo trong báo cáo
 | 12 | (Trang tin chính thức của Amazon) Amazon – Prototype deorbit (23/5/2024) | https://www.aboutamazon.com/news/innovation-at-amazon/amazon-project-kuiper-deorbit-satellites |
 | 13 | (Trang tin chính thức của Amazon) Amazon – Amazon Leo mission updates (cập nhật 9/12/2026) | https://www.aboutamazon.com/news/innovation-at-amazon/project-kuiper-satellite-rocket-launch-progress-updates |
 | 14 | (Bài báo hội nghị IEEE; số trang trích theo slide NITRD của tác giả) Pachler et al., IEEE ICC Workshops 2021, DOI 10.1109/ICCWorkshops50388.2021.9473799 (slide NITRD 2022) | https://dspace.mit.edu/handle/1721.1/145323 · https://www.nitrd.gov/nitrdgroups/images/2022/JET-Nils-Pachler-04192022.pdf |
-| 15 | (Trang sản phẩm chính thức của Amazon) Amazon Leo Technology – Leo Nano, Pro & Ultra (truy cập 11/12/2026; chỉ dùng trong slide) | https://leo.amazon.com/technology |
+| 15 | (Trang sản phẩm chính thức của Amazon) Amazon Leo Technology – Leo Nano, Pro & Ultra (truy cập 11/12/2026; dùng cho slide 11 và Bảng 5.1 của báo cáo) | https://leo.amazon.com/technology |
 
 ## Đối chiếu theo nội dung
 

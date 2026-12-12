@@ -55,7 +55,7 @@ Hà Nội, tháng 12 năm 2026
 \end{center}
 
 \vspace{6pt}
-\textbf{Cách dùng tài liệu.} Mỗi phần ứng với một slide: hình slide, sau đó giải thích \emph{mọi} thuật ngữ và con số xuất hiện trên slide, kèm câu gợi ý khi trình bày. Số trong ngoặc vuông [n] là số nguồn, trùng với danh mục ở slide 15 và cuối tài liệu này. Những số do nhóm \emph{tự tính} được ghi rõ “tự tính” và trình bày cả cách tính, để trả lời được nếu bị hỏi.
+\textbf{Cách dùng tài liệu.} Mỗi phần ứng với một slide: hình slide, sau đó giải thích \emph{mọi} thuật ngữ và con số xuất hiện trên slide, kèm câu gợi ý khi trình bày. Số trong ngoặc vuông [n] là số nguồn, trùng với danh mục ở slide 15 và cuối tài liệu này. \tb{Vị trí trích dẫn:} toàn bộ 15 nguồn đã được tải về thư mục \texttt{quote/} (bản gốc trong \texttt{quote/raw/}, bản chữ có đánh số dòng là \texttt{quote/NN\_*.txt}). Ký hiệu “[10, dòng 24]” nghĩa là câu gốc nằm ở dòng 24 của file \texttt{quote/10\_aviation-2026.txt}; với văn bản PDF ghi thêm số đoạn (đ.), chú thích (cth.) hoặc trang (tr.) của bản gốc, ví dụ “[1, đ.62, dòng 342]”. Mở file .txt trong VS Code và nhấn Ctrl+G (hoặc Cmd+G) rồi gõ số dòng để tới đúng câu. Những số do nhóm \emph{tự tính} được ghi rõ “tự tính” và trình bày cả cách tính, để trả lời được nếu bị hỏi.
 
 \tableofcontents
 \newpage
@@ -69,21 +69,21 @@ Hà Nội, tháng 12 năm 2026
 \subsubsection{35° — Góc ngẩng tối thiểu (Starlink/OneWeb: 25°)}
 \begin{itemize}
 \item \tb{Góc ngẩng} (elevation angle) là góc giữa đường chân trời và hướng nhìn từ ăng-ten mặt đất lên vệ tinh. Vệ tinh ở ngay đỉnh đầu có góc ngẩng 90°, vệ tinh sát chân trời có góc ngẩng gần 0°.
-\item \tb{Tối thiểu 35°} nghĩa là thiết bị chỉ kết nối với vệ tinh đang ở cao hơn 35° so với chân trời; vệ tinh thấp hơn thì không dùng. Theo bảng thông số trong nghiên cứu của MIT, Amazon dùng 35°, còn SpaceX (Starlink) và OneWeb dùng 25° [14, tr.6–8].
+\item \tb{Tối thiểu 35°} nghĩa là thiết bị chỉ kết nối với vệ tinh đang ở cao hơn 35° so với chân trời; vệ tinh thấp hơn thì không dùng. Theo bảng thông số trong nghiên cứu của MIT, Amazon dùng 35°, còn SpaceX (Starlink) và OneWeb dùng 25° [14, tr.6, dòng 58; tr.7, dòng 72; tr.8, dòng 86].
 \item \tb{Ý nghĩa (kiến thức chung, không phải số liệu Amazon công bố):} góc ngẩng càng cao thì tín hiệu đi qua ít khí quyển hơn và ít bị nhà cửa, cây cối che chắn hơn. Đổi lại, mỗi vệ tinh chỉ phục vụ được vùng mặt đất nhỏ hơn, nên cần nhiều vệ tinh hơn để phủ kín. Ở slide 12, MIT dùng góc ngẩng tối thiểu để giải thích khác biệt dung lượng giữa các hệ thống.
 \end{itemize}
 
 \subsubsection{> 300 — Trạm gateway đang được xây dựng trên toàn cầu}
 \begin{itemize}
 \item \tb{Gateway} là trạm mặt đất lớn, nhận dữ liệu từ vệ tinh rồi đẩy vào mạng cáp quang để ra Internet, và ngược lại. Đây là “cửa ngõ” giữa mạng vệ tinh và mạng mặt đất.
-\item Amazon công bố đang xây dựng \tb{hơn 300 gateway} trên toàn cầu [10].
+\item Amazon công bố đang xây dựng \tb{hơn 300 gateway} trên toàn cầu: \emph{“building more than 300 ground gateways around the world”} [10, dòng 25].
 \item Gateway càng nhiều và trải rộng thì càng có nhiều vệ tinh có gateway ngay trong vùng phủ để chuyển dữ liệu xuống. Ở vùng không có gateway (biển, vùng cực), dữ liệu phải đi qua laser giữa các vệ tinh (slide 8).
 \end{itemize}
 
 \subsubsection{2 — Số liên kết gateway đồng thời của mỗi vệ tinh (Starlink, OneWeb: 1)}
 \begin{itemize}
-\item Trong slide của MIT, hàng này ghi “Number of gateway antennas”; bảng tổng hợp ghi rõ hơn là \emph{“\# of simultaneous gateway antennas”}: Telesat 2, OneWeb 1, SpaceX 1, Amazon 2 [14, tr.5–8, 16].
-\item Nghĩa là mỗi vệ tinh Amazon có thể \tb{kết nối cùng lúc với 2 ăng-ten gateway} dưới mặt đất, trong khi mỗi vệ tinh Starlink hoặc OneWeb chỉ kết nối được với 1. MIT coi “ăng-ten gateway kép” là một lý do giúp tăng thông lượng [14, tr.13].
+\item Trong slide của MIT, hàng này ghi “Number of gateway antennas”; bảng tổng hợp ghi rõ hơn là \emph{“\# of simultaneous gateway antennas”}: Telesat 2, OneWeb 1, SpaceX 1, Amazon 2 [14, tr.8, dòng 88–89; tr.16, dòng 209–210].
+\item Nghĩa là mỗi vệ tinh Amazon có thể \tb{kết nối cùng lúc với 2 ăng-ten gateway} dưới mặt đất, trong khi mỗi vệ tinh Starlink hoặc OneWeb chỉ kết nối được với 1. MIT coi “ăng-ten gateway kép” là một lý do giúp tăng thông lượng (\emph{“dual gateway antenna”}) [14, tr.13, dòng 168].
 \item Nguồn \tb{không nói loại ăng-ten} (mảng pha hay parabol). Không nên hiểu là “1 ăng-ten mảng pha + 1 ăng-ten parabol”. Ăng-ten mảng pha mà Amazon công bố là ăng-ten \emph{phía người dùng} (Nano/Pro/Ultra).
 \end{itemize}
 
@@ -93,21 +93,21 @@ Hà Nội, tháng 12 năm 2026
 \rowcolor{headblue}\textbf{Liên kết} & \textbf{Thiết bị mặt đất} & \textbf{Giải thích}\\\midrule
 Người dùng & Ăng-ten mảng pha trên thiết bị Leo Nano / Pro / Ultra & Liên kết giữa vệ tinh và thiết bị của khách hàng, chuyển tiếp dữ liệu Internet. Ăng-ten điều khiển chùm sóng bằng điện tử để bám theo vệ tinh đang bay (xem slide 11).\\
 Gateway & Trạm gateway mặt đất & Liên kết giữa vệ tinh và trạm gateway, chuyển tiếp dữ liệu giữa vệ tinh và mạng cáp quang của Amazon.\\
-TT\&C & Trạm đo xa, theo dõi và điều khiển & \tb{TT\&C = Telemetry, Tracking and Command}. \emph{Telemetry} (đo xa): vệ tinh gửi về số liệu tình trạng (nhiệt độ, pin, nhiên liệu…). \emph{Tracking} (theo dõi): xác định vị trí, quỹ đạo vệ tinh. \emph{Command} (điều khiển): gửi lệnh lên vệ tinh (đổi quỹ đạo, né va chạm…). Kênh này \tb{không truyền dữ liệu người dùng} [1, đ.4].\\\bottomrule
+TT\&C & Trạm đo xa, theo dõi và điều khiển & \tb{TT\&C = Telemetry, Tracking and Command}. \emph{Telemetry} (đo xa): vệ tinh gửi về số liệu tình trạng (nhiệt độ, pin, nhiên liệu…). \emph{Tracking} (theo dõi): xác định vị trí, quỹ đạo vệ tinh. \emph{Command} (điều khiển): gửi lệnh lên vệ tinh (đổi quỹ đạo, né va chạm…). FCC liệt kê trạm TT\&C tách riêng với trạm gateway [1, đ.4, dòng 16]; Amazon mô tả ăng-ten TT\&C \emph{“keep the satellites properly operating”}, còn ăng-ten gateway mới \emph{“send and receive customer data”} [5, dòng 22]. Vì vậy kênh này \tb{không truyền dữ liệu người dùng}.\\\bottomrule
 \end{longtable}
-Cả liên kết người dùng và liên kết gateway đều dùng \tb{băng Ka}, mỗi loại một đoạn tần riêng; TT\&C cũng có đoạn tần riêng. Dải tần chi tiết nằm ở slide 5 [1, cth.7].
+Cả liên kết người dùng và liên kết gateway đều dùng \tb{băng Ka}, mỗi loại một đoạn tần riêng; TT\&C cũng có đoạn tần riêng. Dải tần chi tiết nằm ở slide 5 [1, cth.7, dòng 25].
 
 \subsection{Sơ đồ đường đi của dữ liệu (bên phải)}
 Đọc từ trên xuống:
 \begin{enumerate}
 \item \tb{Thiết bị người dùng → Vệ tinh A} qua liên kết người dùng (băng Ka). Ăng-ten người dùng \emph{luôn} nói chuyện trực tiếp với vệ tinh.
-\item \tb{Vệ tinh A → (laser) → Vệ tinh B}: chỉ xảy ra \emph{khi vệ tinh A không có gateway bên dưới}, ví dụ khi đang ở giữa đại dương. Dữ liệu được chuyển bằng laser qua một hoặc nhiều vệ tinh tới vệ tinh có gateway trong vùng phủ [6], [10]. Mũi tên đứt nét từ B xuống gateway thể hiện nhánh này.
+\item \tb{Vệ tinh A → (laser) → Vệ tinh B}: chỉ xảy ra \emph{khi vệ tinh A không có gateway bên dưới}, ví dụ khi đang ở giữa đại dương. Dữ liệu được chuyển bằng laser qua một hoặc nhiều vệ tinh tới vệ tinh có gateway trong vùng phủ: \emph{“relay user data to and from the most logical nearby ground gateways”} [10, dòng 25]; mạng laser mesh [6, dòng 10]. Mũi tên đứt nét từ B xuống gateway thể hiện nhánh này.
 \item \tb{Vệ tinh → Gateway} qua liên kết gateway (băng Ka).
-\item \tb{Gateway → cáp quang toàn cầu → AWS edge gần nhất}. Nguyên văn Amazon: mỗi gateway \emph{“uses our global fiber network to reach the nearest AWS edge location”} [10]. \tb{AWS edge location} là điểm biên của hạ tầng Amazon Web Services, nơi lưu lượng đi vào mạng của AWS.
+\item \tb{Gateway → cáp quang toàn cầu → AWS edge gần nhất}. Nguyên văn Amazon: mỗi gateway \emph{“uses our global fiber network to reach the nearest AWS edge location”} [10, dòng 24]. \tb{AWS edge location} là điểm biên của hạ tầng Amazon Web Services, nơi lưu lượng đi vào mạng của AWS.
 \item Từ AWS edge tách thành hai nhánh:
   \begin{itemize}
   \item \tb{Thông thường → Internet / đám mây}: khách hàng phổ thông ra Internet công cộng hoặc dịch vụ đám mây.
-  \item \tb{Doanh nghiệp → Direct to AWS (D2A)}: doanh nghiệp kết nối thẳng vào hạ tầng AWS của mình qua \emph{AWS Transit Gateway} hoặc \emph{AWS Direct Connect Gateway}, không phải đi qua Internet công cộng [9]. \emph{Transit Gateway} là “bộ định tuyến trung tâm” nối nhiều mạng riêng ảo (VPC) trên AWS; \emph{Direct Connect} là dịch vụ kết nối riêng, không qua Internet, vào AWS.
+  \item \tb{Doanh nghiệp → Direct to AWS (D2A)}: doanh nghiệp kết nối thẳng vào hạ tầng AWS của mình qua \emph{AWS Transit Gateway} hoặc \emph{AWS Direct Connect Gateway}, không phải đi qua Internet công cộng [9, dòng 24]. \emph{Transit Gateway} là “bộ định tuyến trung tâm” nối nhiều mạng riêng ảo (VPC) trên AWS; \emph{Direct Connect} là dịch vụ kết nối riêng, không qua Internet, vào AWS.
   \end{itemize}
 \end{enumerate}
 
@@ -128,10 +128,10 @@ Vệ tinh LEO ở độ cao 590–630 km bay với vận tốc khoảng 7,5 km/s
 
 \subsection{Ô 1 — Chuyển giao giữa các vệ tinh}
 \begin{itemize}
-\item \tb{Chuyển giao (handover)}: một vệ tinh chỉ ở trong tầm nhìn của người dùng một khoảng thời gian ngắn, nên thiết bị phải liên tục chuyển kết nối sang vệ tinh kế tiếp, giống điện thoại chuyển trạm khi đi trên đường. Amazon viết ăng-ten \emph{“seamlessly hands off that link from one satellite to another as the aircraft and satellites move relative to each other”} [10].
-\item \tb{Cửa sổ liên lạc 30–120 giây}: trong thử nghiệm năm 2023 với 2 vệ tinh nguyên mẫu, mỗi lần một trạm mặt đất liên lạc được với vệ tinh chỉ kéo dài khoảng 30–120 giây [7]. Con số này cho thấy chuyển giao phải diễn ra rất thường xuyên.
-\item \tb{Giải pháp: ăng-ten mảng pha không có bộ phận chuyển động} [9], [10]. Ăng-ten không cần xoay cơ học mà đổi hướng chùm sóng bằng điện tử gần như tức thời, nên vừa bám vệ tinh đang bay vừa chuyển sang vệ tinh mới không bị ngắt (cơ chế chi tiết ở phần slide 11).
-\item \tb{933 km/h}: Amazon nhấn mạnh ăng-ten hàng không vẫn chuyển giao liền mạch khi máy bay bay ở tốc độ này [10], tức cả máy bay và vệ tinh đều chuyển động.
+\item \tb{Chuyển giao (handover)}: một vệ tinh chỉ ở trong tầm nhìn của người dùng một khoảng thời gian ngắn, nên thiết bị phải liên tục chuyển kết nối sang vệ tinh kế tiếp, giống điện thoại chuyển trạm khi đi trên đường. Amazon viết ăng-ten \emph{“seamlessly hands off that link from one satellite to another as the aircraft and satellites move relative to each other”} [10, dòng 24].
+\item \tb{Cửa sổ liên lạc 30–120 giây}: trong thử nghiệm năm 2023 với 2 vệ tinh nguyên mẫu, mỗi lần một trạm mặt đất liên lạc được với vệ tinh chỉ kéo dài khoảng 30–120 giây: \emph{“Each contact window ranged from approximately 30-120 seconds”} [7, dòng 20]. Con số này cho thấy chuyển giao phải diễn ra rất thường xuyên.
+\item \tb{Giải pháp: ăng-ten mảng pha không có bộ phận chuyển động} [9, dòng 18]; [10, dòng 19]. Ăng-ten không cần xoay cơ học mà đổi hướng chùm sóng bằng điện tử gần như tức thời, nên vừa bám vệ tinh đang bay vừa chuyển sang vệ tinh mới không bị ngắt (cơ chế chi tiết ở phần slide 11).
+\item \tb{933 km/h}: Amazon nhấn mạnh ăng-ten hàng không vẫn chuyển giao liền mạch khi máy bay bay ở tốc độ này [10, dòng 24], tức cả máy bay và vệ tinh đều chuyển động.
 \end{itemize}
 
 \subsection{Ô 2 — Dịch Doppler (số liệu tự tính)}
@@ -149,12 +149,12 @@ v_r^{\max}=v\cdot\frac{R\cos 35^\circ}{R+h},\qquad v=\sqrt{\frac{GM}{R+h}}
 Với $R=6371$ km, $h=590$–$630$ km: $v\approx7{,}55$–$7{,}57$ km/s và $v_r^{\max}\approx5{,}6$–$5{,}7$ km/s. Khi vệ tinh ở ngay đỉnh đầu, $v_r=0$ (không lệch tần).
 \item \tb{Kết quả:} đường xuống lệch khoảng ±330–380 kHz, đường lên khoảng ±515–570 kHz, gộp lại là \tb{±330–570 kHz}. So với tần số sóng mang hàng chục GHz, độ lệch này rất nhỏ (cỡ 0,002\%) nhưng máy thu vẫn phải bù.
 \item \tb{Giải pháp:} quỹ đạo vệ tinh tính trước được chính xác, nên hệ thống biết trước độ lệch tại mỗi thời điểm và bù trước khi thu phát. Đây là cơ chế chung của các hệ LEO; Amazon \emph{không công bố} thuật toán cụ thể.
-\item \tb{Ephemeris} (dữ liệu quỹ đạo, “lịch thiên văn”): bảng cho biết vệ tinh ở đâu tại mỗi thời điểm. FCC buộc Amazon chia sẻ dữ liệu này theo quy tắc §25.146 [1, đ.62]; mục đích chính của yêu cầu là phối hợp phổ tần và tránh va chạm (xem ô 4).
+\item \tb{Ephemeris} (dữ liệu quỹ đạo, “lịch thiên văn”): bảng cho biết vệ tinh ở đâu tại mỗi thời điểm. FCC buộc Amazon chia sẻ dữ liệu này theo quy tắc §25.146 [1, đ.62, dòng 342]; mục đích chính của yêu cầu là phối hợp phổ tần và tránh va chạm (xem ô 4).
 \end{itemize}
 
 \subsection{Ô 3 — Trễ biến thiên (số liệu tự tính)}
 \begin{itemize}
-\item \tb{Vì sao khoảng cách thay đổi dù có động cơ Hall?} Động cơ Hall chỉ giữ \emph{độ cao quỹ đạo} (590–630 km, sai lệch ±9 km [11]), tức khoảng cách tới mặt đất \emph{ngay bên dưới vệ tinh}. Khoảng cách \emph{từ người dùng tới vệ tinh} lại thay đổi liên tục vì vệ tinh bay ngang bầu trời: ngay trên đầu thì gần nhất, ở góc ngẩng 35° thì tín hiệu đi xiên nên xa hơn.
+\item \tb{Vì sao khoảng cách thay đổi dù có động cơ Hall?} Động cơ Hall chỉ giữ \emph{độ cao quỹ đạo} (590–630 km, sai lệch ±9 km [11, dòng 15]), tức khoảng cách tới mặt đất \emph{ngay bên dưới vệ tinh}. Khoảng cách \emph{từ người dùng tới vệ tinh} lại thay đổi liên tục vì vệ tinh bay ngang bầu trời: ngay trên đầu thì gần nhất, ở góc ngẩng 35° thì tín hiệu đi xiên nên xa hơn.
 \item \tb{Khoảng cách nghiêng} (slant range) ở góc ngẩng $e$:
 \[
 d=\sqrt{(R+h)^2-R^2\cos^2 e}-R\sin e
@@ -175,17 +175,17 @@ Hai hệ cùng tần số mà tín hiệu chồng lên nhau thì máy thu nhận
 \textbf{Hai tình huống trên slide:}
 \begin{enumerate}
 \item \tb{Vệ tinh LEO đi qua giữa trạm mặt đất và vệ tinh GSO}: chảo GSO chĩa cố định lên trời; khi vệ tinh Leo bay cắt qua hướng đó, tín hiệu Leo lọt vào chảo và gây nhiễu. GSO có ưu tiên nên Leo phải nhường (“thứ cấp so với GSO”, slide 5).
-\item \tb{Sự kiện thẳng hàng (in-line event)}: nhìn từ một trạm mặt đất, có lúc một vệ tinh Leo và một vệ tinh NGSO khác (ví dụ Starlink) nằm gần như cùng một hướng, chùm sóng chồng lên nhau. Vì cả hai chòm sao đều bay liên tục nên các sự kiện này lặp đi lặp lại [1, cth.87].
+\item \tb{Sự kiện thẳng hàng (in-line event)}: nhìn từ một trạm mặt đất, có lúc một vệ tinh Leo và một vệ tinh NGSO khác (ví dụ Starlink) nằm gần như cùng một hướng, chùm sóng chồng lên nhau. Vì cả hai chòm sao đều bay liên tục nên các sự kiện này lặp đi lặp lại [1, cth.87, dòng 180].
 \end{enumerate}
 
 \textbf{Các giải pháp và thuật ngữ:}
 \begin{itemize}
 \item \tb{ITU} (International Telecommunication Union, Liên minh Viễn thông Quốc tế): tổ chức của Liên Hợp Quốc đặt quy tắc dùng tần số vô tuyến toàn cầu (Thể lệ vô tuyến điện, Radio Regulations).
 \item \tb{EPFD} (Equivalent Power Flux Density, mật độ thông lượng công suất tương đương): tổng công suất nhiễu mà \emph{tất cả} vệ tinh của một hệ NGSO cùng gây ra tại một trạm GSO, có tính tới việc chảo GSO thu mạnh theo hướng nó chĩa và thu yếu theo hướng khác.
-\item \tb{Điều 22} của Thể lệ vô tuyến ITU: đặt \tb{giới hạn tối đa cho EPFD} để bảo vệ GSO. Amazon phải thiết kế công suất và hướng chùm sóng để luôn dưới giới hạn [1, đ.13–17].
-\item \tb{Nghị quyết 85} của ITU: trước khi cung cấp dịch vụ, hệ thống phải được ITU chấm “đạt” (\emph{favorable} hoặc \emph{qualified favorable}) về tuân thủ EPFD, bằng phần mềm kiểm định của ITU [1, đ.13–14].
-\item \tb{Nghị quyết 76} của ITU: \emph{tất cả} các hệ NGSO cùng băng tần \emph{cùng chịu trách nhiệm} giữ tổng EPFD cộng dồn dưới giới hạn [1, đ.28]; vì vậy Amazon phải phối hợp với Starlink, OneWeb…
-\item \tb{§25.261} (quy tắc của FCC Mỹ cho các hệ NGSO dùng chung phổ): bình thường các hệ dùng chung toàn bộ phổ; \emph{trong thời gian xảy ra sự kiện thẳng hàng}, phổ được chia cho các hệ liên quan, hết sự kiện lại dùng chung [1, đ.25, cth.87].
+\item \tb{Điều 22} của Thể lệ vô tuyến ITU: đặt \tb{giới hạn tối đa cho EPFD} để bảo vệ GSO. Amazon phải thiết kế công suất và hướng chùm sóng để luôn dưới giới hạn [1, đ.13–17, dòng 51–67; cth.24, dòng 58].
+\item \tb{Nghị quyết 85} của ITU: trước khi cung cấp dịch vụ, hệ thống phải được ITU chấm “đạt” (\emph{favorable} hoặc \emph{qualified favorable}) về tuân thủ EPFD, bằng phần mềm kiểm định của ITU [1, đ.60, dòng 340; cth.24, dòng 58; “ITU approved validation software”: đ.27, dòng 117].
+\item \tb{Nghị quyết 76} của ITU: \emph{tất cả} các hệ NGSO cùng băng tần \emph{cùng chịu trách nhiệm} giữ tổng EPFD cộng dồn dưới giới hạn (\emph{“jointly responsible”}) [1, đ.28, dòng 131]; vì vậy Amazon phải phối hợp với Starlink, OneWeb…
+\item \tb{§25.261} (quy tắc của FCC Mỹ cho các hệ NGSO dùng chung phổ): bình thường các hệ dùng chung toàn bộ phổ; \emph{trong thời gian xảy ra sự kiện thẳng hàng}, phổ được chia cho các hệ liên quan, hết sự kiện lại dùng chung [1, đ.46, dòng 250; cth.87, dòng 180].
 \item \tb{FCC} (Federal Communications Commission): Ủy ban Truyền thông Liên bang Mỹ, cơ quan cấp phép cho Amazon Leo.
 \end{itemize}
 
@@ -203,7 +203,7 @@ Các số ±330–570 kHz và 2,0–3,4 ms là \emph{tính toán của nhóm} b�
 \slideimg{11}
 
 \subsection{Ảnh so sánh Leo Nano / Pro / Ultra}
-Ảnh lấy từ trang sản phẩm chính thức của Amazon [15]. Đơn vị trong ảnh theo kiểu Mỹ: \tb{in} (inch, 1 in = 2,54 cm), \tb{lbs} (pound, 1 lb ≈ 0,45 kg). \tb{Mbps / Gbps}: megabit / gigabit mỗi giây (1 Gbps = 1.000 Mbps). \tb{Up to}: “tối đa”. \tb{Uploads}: tốc độ tải lên.
+Ảnh lấy từ trang sản phẩm chính thức của Amazon [15, dòng 35–46]. Đơn vị trong ảnh theo kiểu Mỹ: \tb{in} (inch, 1 in = 2,54 cm), \tb{lbs} (pound, 1 lb ≈ 0,45 kg). \tb{Mbps / Gbps}: megabit / gigabit mỗi giây (1 Gbps = 1.000 Mbps). \tb{Up to}: “tối đa”. \tb{Uploads}: tốc độ tải lên.
 
 \begin{longtable}{>{\raggedright}p{2cm}>{\raggedright}p{3.2cm}>{\raggedright}p{3.4cm}>{\raggedright}p{2.4cm}>{\raggedright\arraybackslash}p{3.5cm}}
 \toprule
@@ -212,41 +212,41 @@ Leo Nano & 7 × 7 in & ≈ 18 × 18 cm & 2,2 lbs ≈ 1,0 kg & 100 Mbps tải xu�
 Leo Pro & 11 × 11 in & ≈ 28 × 28 cm & 5,3 lbs ≈ 2,4 kg & 400 Mbps tải xuống\\
 Leo Ultra & 20 × 30 × 1,9 in & ≈ 51 × 76 × 4,8 cm & 43,0 lbs ≈ 19,5 kg & 1 Gbps xuống, 400 Mbps lên\\\bottomrule
 \end{longtable}
-Nano nhỏ gọn cho cá nhân, di chuyển; Pro cho hộ gia đình, doanh nghiệp nhỏ; Ultra cho doanh nghiệp, chính phủ, là ăng-ten \tb{song công} (full-duplex: truyền và nhận cùng lúc) không bộ phận chuyển động [9]. Bản thiết kế Ultra năm 2023 là 19 × 30 in [8]; số 20 × 30 × 1,9 in là thông số hiện hành.
+Nano nhỏ gọn, dễ mang theo [15, dòng 5]; Pro cho hộ gia đình, doanh nghiệp nhỏ [8, dòng 14]; Ultra cho doanh nghiệp, khu vực công, là ăng-ten \tb{song công} (full-duplex: truyền và nhận cùng lúc) [9, dòng 17], không bộ phận chuyển động [9, dòng 18]. Bản thiết kế Ultra năm 2023 là 19 × 30 in [8, dòng 16]; số 20 × 30 × 1,9 in là thông số hiện hành.
 
 \subsection{Thẻ “Hàng không”}
-Đây là \tb{Amazon Leo Aviation Antenna}, công bố ngày 13/4/2026, gắn trên nóc thân máy bay thương mại [10].
+Đây là \tb{Amazon Leo Aviation Antenna}, công bố ngày 13/4/2026 [10, dòng 4], lắp ở mặt ngoài thân máy bay thương mại (\emph{“exterior airframe”}) [10, dòng 20].
 \begin{itemize}
 \item \tb{Up to 1 Gbps}: tốc độ tải xuống tối đa (chiều vệ tinh → máy bay; dữ liệu hành khách xem video, lướt web).
-\item \tb{400 Mbps uploads}: tốc độ tải lên tối đa (chiều máy bay → vệ tinh; gửi ảnh, gọi video). Ăng-ten song công, chạy hai chiều \emph{cùng lúc}: \emph{“up to 1 Gbps down and 400 Mbps up simultaneously”} [10]. Đây là tốc độ \tb{tổng của cả máy bay}, không phải của mỗi hành khách; một ăng-ten phục vụ cả máy bay.
-\item \tb{58 × 30 × 2.6 in} (= 147 × 76 × 6,6 cm): dài × rộng × cao của khối ăng-ten [10]. Chiều cao chỉ 6,6 cm giúp \emph{giảm lực cản không khí và tiết kiệm nhiên liệu} cho máy bay [10]; mỏng được như vậy là nhờ mảng pha không cần bộ phận xoay.
+\item \tb{400 Mbps uploads}: tốc độ tải lên tối đa (chiều máy bay → vệ tinh; gửi ảnh, gọi video). Ăng-ten song công, chạy hai chiều \emph{cùng lúc}: \emph{“up to 1 Gbps down and 400 Mbps up simultaneously”} [10, dòng 8]. Đây là tốc độ \tb{tổng của cả máy bay}, không phải của mỗi hành khách; một ăng-ten phục vụ cả máy bay.
+\item \tb{58 × 30 × 2.6 in} (= 147 × 76 × 6,6 cm): dài × rộng × cao của khối ăng-ten [10, dòng 20]. Chiều cao chỉ 6,6 cm giúp \emph{giảm lực cản không khí và tiết kiệm nhiên liệu} cho máy bay (\emph{“minimizes added aircraft drag and fuel consumption”}) [10, dòng 20]; mỏng được như vậy là nhờ mảng pha không cần bộ phận xoay.
 \end{itemize}
 
 \subsection{Gạch đầu dòng 1 — Ăng-ten mảng pha}
 \begin{itemize}
 \item \tb{Mảng pha} (phased array): mặt ăng-ten gồm rất nhiều phần tử bức xạ nhỏ. Mỗi phần tử phát cùng một tín hiệu nhưng \emph{lệch pha} một chút so với phần tử bên cạnh.
 \item Sóng từ các phần tử \tb{giao thoa}: cộng mạnh theo một hướng, triệt tiêu theo các hướng khác, tạo thành \tb{chùm sóng} hẹp. Thay đổi độ lệch pha thì hướng cộng mạnh thay đổi, tức \tb{chùm sóng đổi hướng} mà ăng-ten không cần quay.
-\item Nhờ vậy ăng-ten bám theo vệ tinh bay nhanh và chuyển sang vệ tinh mới gần như tức thời (chuyển giao liền mạch, slide 10) [9], [10]. Không có mô-tơ xoay nên bền hơn, mỏng hơn, ít bảo trì hơn ăng-ten chảo cơ học.
+\item Nhờ vậy ăng-ten bám theo vệ tinh bay nhanh và chuyển sang vệ tinh mới gần như tức thời (chuyển giao liền mạch, slide 10) [9, dòng 18]; [10, dòng 19, 24]. Không có mô-tơ xoay nên bền hơn, mỏng hơn, ít bảo trì hơn ăng-ten chảo cơ học.
 \end{itemize}
 
 \subsection{Gạch đầu dòng 2 — Chip băng gốc Prometheus}
 \begin{itemize}
 \item \tb{Chip băng gốc} (baseband): ăng-ten chỉ thu/phát sóng; việc biến sóng thành dữ liệu (giải điều chế, giải mã, sửa lỗi, sắp xếp gói tin) và ngược lại là việc của chip băng gốc, “bộ não” của thiết bị viễn thông.
-\item Amazon mô tả \tb{Prometheus} gộp năng lực xử lý của ba loại thiết bị [8]:
+\item Amazon mô tả \tb{Prometheus} gộp năng lực xử lý của ba loại thiết bị [8, dòng 19]:
   \begin{itemize}
   \item \tb{Modem 5G} (chip trong điện thoại 5G): xử lý tín hiệu nhanh, tiết kiệm năng lượng.
   \item \tb{Trạm gốc di động} (base station, trạm BTS của nhà mạng): phục vụ hàng nghìn khách hàng cùng lúc.
   \item \tb{Backhaul vi ba}: đường truyền vô tuyến điểm – điểm công suất lớn (loại thường nối giữa các trạm), tương ứng liên kết vệ tinh – gateway.
   \end{itemize}
   Đây là so sánh về \emph{năng lực}; Prometheus không dùng mạng 5G của nhà mạng điện thoại.
-\item \tb{Dùng chung cho thiết bị đầu cuối, vệ tinh và trạm gateway} [8]. Trên vệ tinh, chip xử lý tới 1 Tbps lưu lượng [8] (slide 6). Một dòng chip cho mọi khâu là biểu hiện của \tb{tích hợp theo chiều dọc} (slide 14).
+\item \tb{Dùng chung cho thiết bị đầu cuối, vệ tinh và trạm gateway} [8, dòng 20]. Trên vệ tinh, chip xử lý tới 1 Tbps lưu lượng [8, dòng 20] (slide 6). Một dòng chip cho mọi khâu là biểu hiện của \tb{tích hợp theo chiều dọc} (slide 14).
 \end{itemize}
 
 \subsection{Gạch đầu dòng 3 — Chi phí sản xuất mục tiêu}
 \begin{itemize}
-\item \tb{Năm 2020}: Amazon đặt mục tiêu chế tạo thiết bị đầu cuối với chi phí \emph{dưới 500 USD/thiết bị} [8].
-\item \tb{Năm 2023}: mẫu “tiêu chuẩn” (standard, nay là Leo Pro) có chi phí sản xuất mục tiêu \emph{dưới 400 USD/thiết bị} [8].
-\item Đây là \tb{chi phí sản xuất} (giá thành Amazon bỏ ra), không phải giá bán cho khách. Bản slide cũ có chữ “5 pound” là \emph{khối lượng} (khoảng 2,3 kg) của mẫu tiêu chuẩn 2023, không phải giá tiền; khối lượng hiện hành đã có trong ảnh.
+\item \tb{Năm 2020}: Amazon đặt mục tiêu chế tạo thiết bị đầu cuối với chi phí \emph{dưới 500 USD/thiết bị} [8, dòng 10].
+\item \tb{Năm 2023}: mẫu “tiêu chuẩn” (standard, nay là Leo Pro) có chi phí sản xuất mục tiêu \emph{dưới 400 USD/thiết bị} [8, dòng 14].
+\item Đây là \tb{chi phí sản xuất} (giá thành Amazon bỏ ra), không phải giá bán cho khách. Bản slide cũ có chữ “5 pound” là \emph{khối lượng} (khoảng 2,3 kg) của mẫu tiêu chuẩn 2023 [8, dòng 14], không phải giá tiền; khối lượng hiện hành đã có trong ảnh.
 \end{itemize}
 
 % =====================================================================
@@ -255,17 +255,17 @@ Nano nhỏ gọn cho cá nhân, di chuyển; Pro cho hộ gia đình, doanh nghi
 \slideimg{12}
 
 \subsection{Nguồn của toàn bộ slide: nghiên cứu MIT [14]}
-Nhóm Pachler, del Portillo, Crawley, Cameron (MIT) công bố tại hội nghị IEEE ICC 2021, so sánh 4 chòm sao Telesat, OneWeb, SpaceX, Amazon bằng mô hình: ước tính nhu cầu theo phân bố dân số thế giới, đặt gateway, tính quỹ đường truyền (link budget) theo mô hình khí quyển ITU, rồi tính thông lượng cực đại [14, tr.9].
+Nhóm Pachler, del Portillo, Crawley, Cameron (MIT) công bố tại hội nghị IEEE ICC 2021, so sánh 4 chòm sao Telesat, OneWeb, SpaceX, Amazon bằng mô hình: ước tính nhu cầu theo phân bố dân số thế giới, đặt gateway, tính quỹ đường truyền (link budget) theo mô hình khí quyển ITU, rồi tính thông lượng cực đại [14, tr.9, dòng 95–106].
 
 \begin{luuy}[Cấu hình năm 2020]
-Mô phỏng dùng cấu hình Amazon \tb{được FCC cấp phép năm 2020: 3.236 vệ tinh, 98 mặt phẳng} [14, tr.8], không phải cấu hình 3.232 vệ tinh hiện nay (sửa đổi năm 2024). Chưa có nghiên cứu công khai nào mô phỏng lại cho cấu hình mới, nên đây vẫn là số liệu tốt nhất hiện có.
+Mô phỏng dùng cấu hình Amazon \tb{được FCC cấp phép năm 2020: 3.236 vệ tinh, 98 mặt phẳng} [14, tr.8, dòng 83–84], không phải cấu hình 3.232 vệ tinh hiện nay (sửa đổi năm 2024). Chưa có nghiên cứu công khai nào mô phỏng lại cho cấu hình mới, nên đây vẫn là số liệu tốt nhất hiện có.
 \end{luuy}
 
 \subsection{ISL và OISL — vì sao có “Amazon (ISL)” và “Amazon (không ISL)”?}
 \begin{itemize}
-\item \tb{ISL} (Inter-Satellite Link): tên chung cho mọi liên kết trực tiếp giữa hai vệ tinh, có thể bằng sóng vô tuyến hoặc laser. \tb{OISL} (Optical ISL) là ISL bằng laser, loại Amazon Leo dùng thực tế [6].
-\item Năm 2021, Amazon chưa công bố có dùng ISL: bảng MIT ghi “Inter-satellite links: Undefined”, và chú thích \emph{“Hypothesized values since OneWeb and Amazon don't specify if they will use ISL”} [14, tr.8, 12]. Vì vậy nhóm tác giả mô phỏng \tb{cả hai kịch bản}: có ISL (giả định mỗi liên kết 20 Gbps) và không có ISL.
-\item Năm 2023 Amazon thử nghiệm laser thành công, đạt 100 Gbps [6]. Thanh “Amazon (ISL)” là kịch bản gần thực tế hơn. Không suy ra được dung lượng thực sẽ cao hơn 53,4 Tbps vì không ai mô phỏng lại với 100 Gbps.
+\item \tb{ISL} (Inter-Satellite Link): tên chung cho mọi liên kết trực tiếp giữa hai vệ tinh, có thể bằng sóng vô tuyến hoặc laser. \tb{OISL} (Optical ISL) là ISL bằng laser, loại Amazon Leo dùng thực tế (\emph{“OISLs use infrared lasers”}) [6, dòng 12].
+\item Năm 2021, Amazon chưa công bố có dùng ISL: bảng MIT ghi “Inter-satellite links: Undefined”, và chú thích \emph{“Hypothesized values since OneWeb and Amazon don't specify if they will use ISL”} [14, tr.8, dòng 85; tr.12, dòng 154]. Vì vậy nhóm tác giả mô phỏng \tb{cả hai kịch bản}: có ISL (giả định mỗi liên kết 20 Gbps) và không có ISL.
+\item Năm 2023 Amazon thử nghiệm laser thành công, đạt 100 Gbps [6, dòng 2]. Thanh “Amazon (ISL)” là kịch bản gần thực tế hơn. Không suy ra được dung lượng thực sẽ cao hơn 53,4 Tbps vì không ai mô phỏng lại với 100 Gbps.
 \end{itemize}
 
 \subsection{Biểu đồ: thông lượng cực đại (Tbps)}
@@ -274,18 +274,18 @@ Mô phỏng dùng cấu hình Amazon \tb{được FCC cấp phép năm 2020: 3.2
 \toprule
 \rowcolor{headblue}\textbf{Hệ thống} & \textbf{Số vệ tinh} & \textbf{Tbps} & \textbf{Ghi chú}\\\midrule
 Amazon (ISL 20 Gbps) & 3.236 & 53,4 & Cao nhất trong 4 hệ\\
-Amazon (không ISL) & 3.236 & 41,4 & Giảm khoảng 25\% [14, tr.11]\\
+Amazon (không ISL) & 3.236 & 41,4 & Giảm khoảng 25\% [14, tr.11, dòng 135]\\
 OneWeb (ISL) & 6.372 & 30,3 & \\
 SpaceX (ISL) & 4.408 & 27,2 & \\
 Telesat (ISL) & 1.671 & 25,4 & \\\bottomrule
 \end{longtable}
-Amazon có ít vệ tinh hơn OneWeb và SpaceX nhưng thông lượng cao nhất. Theo bảng thông số, mỗi vệ tinh Amazon có tốc độ tối đa lớn (50,8 Gbps) và băng thông 2,5 GHz mỗi chiều [14, tr.8, 12].
+Amazon có ít vệ tinh hơn OneWeb và SpaceX nhưng thông lượng cao nhất. Theo bảng thông số, mỗi vệ tinh Amazon có tốc độ tối đa lớn (50,8 Gbps) và băng thông 2,5 GHz mỗi chiều [14, tr.8, dòng 90; tr.12, dòng 152]. Số vệ tinh và Tbps trong bảng trên: [14, tr.12, dòng 149–150].
 
 \subsection{Ba con số bên phải}
 \begin{itemize}
-\item \tb{> 4.000 — số ăng-ten gateway Amazon cần}: để đạt thông lượng cao như vậy cần đủ ăng-ten dưới mặt đất “hứng” dữ liệu; Amazon cần phân đoạn mặt đất lớn nhất trong 4 hệ, hơn 4.000 ăng-ten gateway [14, tr.13]. Telesat chỉ cần khoảng 2.500 [14, tr.11].
-\item \tb{25–33\% — mức sử dụng dung lượng vệ tinh trung bình}: tỷ lệ dung lượng của một vệ tinh thực sự được dùng, trung bình theo thời gian: 25,2\% (không ISL) và 32,5\% (có ISL) [14, tr.12]. Thấp vì vệ tinh bay quanh cả Trái Đất, phần lớn thời gian ở trên biển hoặc vùng ít dân. Có ISL thì vệ tinh ở những vùng đó vẫn chuyển tiếp dữ liệu giúp vệ tinh khác, nên tăng khoảng 7 điểm phần trăm: \emph{“they suffer a 7\% drawback when not using ISL”} [14, tr.12].
-\item \tb{100\% — tỷ lệ thành công của sứ mệnh nguyên mẫu (2023)}: hai vệ tinh nguyên mẫu KuiperSat-1, KuiperSat-2 (phóng 10/2023) đạt thành công 100\% các thử nghiệm [7]. Đây là con số \emph{đo thực tế} duy nhất trên slide; các số còn lại là mô phỏng.
+\item \tb{> 4.000 — số ăng-ten gateway Amazon cần}: để đạt thông lượng cao như vậy cần đủ ăng-ten dưới mặt đất “hứng” dữ liệu; Amazon cần phân đoạn mặt đất lớn nhất trong 4 hệ, hơn 4.000 ăng-ten gateway [14, tr.13, dòng 177]. Telesat chỉ cần khoảng 2.500 [14, tr.11, dòng 129].
+\item \tb{25–33\% — mức sử dụng dung lượng vệ tinh trung bình}: tỷ lệ dung lượng của một vệ tinh thực sự được dùng, trung bình theo thời gian: 25,2\% (không ISL) và 32,5\% (có ISL) [14, tr.12, dòng 153]. Thấp vì vệ tinh bay quanh cả Trái Đất, phần lớn thời gian ở trên biển hoặc vùng ít dân. Có ISL thì vệ tinh ở những vùng đó vẫn chuyển tiếp dữ liệu giúp vệ tinh khác, nên tăng khoảng 7 điểm phần trăm: \emph{“they suffer a 7\% drawback when not using ISL”} [14, tr.12, dòng 163].
+\item \tb{100\% — tỷ lệ thành công của sứ mệnh nguyên mẫu (2023)}: hai vệ tinh nguyên mẫu KuiperSat-1, KuiperSat-2 (phóng 10/2023) đạt thành công 100\% các thử nghiệm [7, dòng 1, 7]; tên vệ tinh và thời điểm phóng: [6, dòng 6–7]. Đây là con số \emph{đo thực tế} duy nhất trên slide; các số còn lại là mô phỏng.
 \end{itemize}
 
 \subsection{Dòng lưu ý cuối slide}
@@ -298,43 +298,43 @@ Nhắc rằng phần đánh giá chủ yếu dựa trên mô phỏng của cấu
 
 \subsection{1. Chậm tiến độ}
 \begin{itemize}
-\item \tb{Mốc triển khai (milestone) của FCC}: mọi hệ NGSO được cấp phép phải phóng \tb{50\% số vệ tinh trong 6 năm} và \tb{100\% trong 9 năm} kể từ ngày cấp phép [1, đ.67b]. Amazon được cấp phép 30/7/2020, nên phải có 1.616 vệ tinh (50\% của 3.232) trước 30/7/2026 và 3.232 vệ tinh trước 30/7/2029 [4, đ.3].
-\item Đến 9/12/2026 mới có \tb{432 vệ tinh} phóng thành công (nhóm cộng từ danh sách sứ mệnh của Amazon [13]).
-\item \tb{30/1/2026}: Amazon xin FCC gia hạn mốc 50\% thêm 24 tháng, hoặc miễn trừ. Lúc nộp đơn mới có 180 vệ tinh, ước tính tới hạn đạt khoảng 700 vệ tinh, tức khoảng 21\% tổng số được cấp phép [4, đ.8, cth.28]. Lý do Amazon nêu: nhà cung cấp tên lửa chậm, thiếu suất phóng, thời tiết, sự cố kỹ thuật, ưu tiên phóng cho chính phủ, và việc phóng vệ tinh nguyên mẫu bị trễ làm chậm khâu thiết kế [4, đ.9].
+\item \tb{Mốc triển khai (milestone) của FCC}: theo quy tắc §25.164(b), Amazon phải phóng và vận hành \tb{50\%} số vệ tinh trước 30/7/2026 và \tb{100\%} trước 30/7/2029, tức 6 năm và 9 năm sau ngày cấp phép 30/7/2020 [1, đ.67b, dòng 366]. Với 3.232 vệ tinh, đó là 1.616 vệ tinh trước 30/7/2026 và 3.232 vệ tinh trước 30/7/2029 [4, đ.3, dòng 23].
+\item Đến 9/12/2026 mới có \tb{432 vệ tinh} phóng thành công (nhóm cộng 15 sứ mệnh thành công trong danh sách “Previous missions” [13, dòng 22–122], không tính LV-01; Amazon ghi \emph{“more than 400 satellites”} [13, dòng 8]).
+\item \tb{30/1/2026}: Amazon xin FCC gia hạn mốc 50\% thêm 24 tháng, hoặc miễn trừ. Lúc nộp đơn mới có 180 vệ tinh, ước tính tới hạn đạt khoảng 700 vệ tinh, tức khoảng 21\% tổng số được cấp phép [4, đ.8, dòng 56; cth.28, dòng 63]. Lý do Amazon nêu: nhà cung cấp tên lửa chậm, thiếu suất phóng, thời tiết, sự cố kỹ thuật, ưu tiên phóng cho chính phủ, và việc phóng vệ tinh nguyên mẫu bị trễ làm chậm khâu thiết kế [4, đ.9, dòng 57].
 \end{itemize}
 
 \subsection{2. Mất ưu tiên phổ}
 \begin{itemize}
-\item \tb{Miễn trừ có điều kiện (waiver)} ngày 5/6/2026: FCC không gia hạn nhưng cũng không thu hồi giấy phép [4, đ.15].
-\item \tb{Quyền ưu tiên phổ}: các hệ được xét duyệt trong cùng một \emph{vòng xét duyệt} (processing round) được dùng phổ ngang hàng với nhau. Điều kiện của FCC: các vệ tinh phóng \emph{sau} 30/7/2026 tạm \tb{mất quyền ưu tiên} của vòng xét duyệt 2020 (băng Ka) và 2021 (băng V) đến 30/3/2028, hoặc sớm hơn nếu đạt mốc 50\%; mốc này rút xuống 30/10/2027 nếu Amazon chứng minh đã chế tạo đủ vệ tinh và mua đủ suất phóng [4, đ.15].
+\item \tb{Miễn trừ có điều kiện (waiver)} ngày 5/6/2026: FCC không gia hạn nhưng cũng không thu hồi giấy phép [4, đ.15, dòng 105].
+\item \tb{Quyền ưu tiên phổ}: các hệ được xét duyệt trong cùng một \emph{vòng xét duyệt} (processing round) được dùng phổ ngang hàng với nhau. Điều kiện của FCC: các vệ tinh phóng \emph{sau} 30/7/2026 tạm \tb{mất quyền ưu tiên} của vòng xét duyệt 2020 (băng Ka) và 2021 (băng V) đến 30/3/2028, hoặc sớm hơn nếu đạt mốc 50\%; mốc này rút xuống 30/10/2027 nếu Amazon chứng minh đã chế tạo đủ vệ tinh và mua đủ suất phóng [4, đ.15, dòng 105].
 \item Mất ưu tiên nghĩa là khi tranh chấp tần số, Amazon ở vị thế yếu hơn các hệ cùng vòng. Mốc 100\% (30/7/2029) \emph{không thay đổi}.
 \end{itemize}
 
 \subsection{3. Rủi ro phóng}
 \begin{itemize}
-\item \tb{Vulcan LV-01} (15/11/2026): sự cố tên lửa Vulcan của ULA làm mất toàn bộ 40 vệ tinh [13].
-\item \tb{Phụ thuộc nhiều nhà cung cấp tên lửa}: Atlas V, Vulcan (ULA), Falcon 9 (SpaceX), Ariane 6 (Arianespace), New Glenn (Blue Origin) [13]. Đa dạng giảm rủi ro một nhà cung cấp, nhưng tiến độ phụ thuộc vào lịch của nhiều bên; SpaceX còn là đối thủ trực tiếp (Starlink).
+\item \tb{Vulcan LV-01} (15/11/2026): sự cố tên lửa Vulcan của ULA làm mất toàn bộ 40 vệ tinh [13, dòng 31–36].
+\item \tb{Phụ thuộc nhiều nhà cung cấp tên lửa}: Atlas V, Vulcan (ULA), Falcon 9 (SpaceX), Ariane 64 (Arianespace) là các tên lửa đã phóng vệ tinh Leo [13, dòng 22–122]; Amazon còn ký hợp đồng phóng với Blue Origin [5, dòng 31]. Đa dạng giảm rủi ro một nhà cung cấp, nhưng tiến độ phụ thuộc vào lịch của nhiều bên; SpaceX còn là đối thủ trực tiếp (Starlink).
 \end{itemize}
 
 \subsection{4. Thiên văn}
 \begin{itemize}
 \item Vệ tinh LEO phản xạ ánh sáng Mặt Trời, tạo vệt sáng trên ảnh chụp của kính thiên văn.
 \item \tb{NSF} (National Science Foundation, Quỹ Khoa học Quốc gia Mỹ): cơ quan tài trợ các đài thiên văn lớn của Mỹ.
-\item FCC buộc Amazon phối hợp với NSF để giảm ảnh hưởng và \tb{báo cáo hằng năm} các biện pháp: làm tối bề mặt vệ tinh, hướng ánh sáng phản xạ khỏi Trái Đất, điều chỉnh tư thế, cung cấp dữ liệu quỹ đạo cho các nhà thiên văn [2, đ.27, 56]; [3, đ.50].
+\item FCC buộc Amazon phối hợp với NSF để giảm ảnh hưởng và \tb{báo cáo hằng năm} các biện pháp: làm tối bề mặt vệ tinh, hướng ánh sáng phản xạ khỏi Trái Đất, điều chỉnh tư thế, cung cấp dữ liệu quỹ đạo cho các nhà thiên văn [2, đ.27, dòng 138; đ.56, dòng 200]; [3, đ.50, dòng 175].
 \end{itemize}
 
 \subsection{5. Rác vũ trụ}
 \begin{itemize}
 \item \tb{Thải bỏ} (disposal): đưa vệ tinh hết hạn rời quỹ đạo để cháy trong khí quyển (quy trình ở slide 6). Vệ tinh hỏng không tự rời quỹ đạo được thì thành rác vũ trụ.
-\item FCC tính minh họa: với tổng 6.472 vệ tinh (gồm cả vệ tinh thay thế trong 15 năm), nếu \tb{1\%} (khoảng 65 vệ tinh) không thải bỏ được thì \tb{rủi ro va chạm cộng dồn ≈ 1/21}; nếu 0,5\% thì ≈ 1/42 [2, đ.9–10].
-\item Vì vậy FCC yêu cầu \tb{báo cáo 6 tháng một lần} (bán niên) về độ tin cậy thải bỏ, và đặt ngưỡng tương ứng tỷ lệ hỏng 0,5\% để xem xét áp thêm điều kiện, có thể tới mức hạn chế phóng thêm [2, đ.11, 50].
+\item FCC tính minh họa: với tổng 6.472 vệ tinh (gồm cả vệ tinh thay thế trong 15 năm), nếu \tb{1\%} (khoảng 65 vệ tinh) không thải bỏ được thì \tb{rủi ro va chạm cộng dồn ≈ 1/21}; nếu 0,5\% thì ≈ 1/42 [2, đ.9, dòng 48; đ.10, dòng 49–60].
+\item Vì vậy FCC yêu cầu \tb{báo cáo 6 tháng một lần} (bán niên) về độ tin cậy thải bỏ, và đặt ngưỡng tương ứng tỷ lệ hỏng 0,5\% để xem xét áp thêm điều kiện, có thể tới mức hạn chế phóng thêm [2, đ.11, dòng 61; đ.50, dòng 185].
 \end{itemize}
 
 \subsection{6. Vùng phủ}
 \begin{itemize}
-\item \tb{56°B – 56°N}: lớp quỹ đạo nghiêng nhiều nhất là 51,9°, nên Gen1 chỉ phủ sóng liên tục giữa vĩ độ 56° Bắc và 56° Nam [1, đ.4, cth.6].
-\item \tb{Alaska}: phần lớn bang này ở trên 56°B nên nằm ngoài vùng phục vụ [1, cth.5].
-\item \tb{Hệ Polar}: 1.292 vệ tinh quỹ đạo cực được cấp phép tháng 2/2026 để phủ vùng vĩ độ cao, với mốc 50\% trước 10/2/2032 và 100\% trước 10/2/2035 [4, cth.8]. Tức là vùng cực chỉ được phục vụ đầy đủ sau nhiều năm nữa.
+\item \tb{56°B – 56°N}: lớp quỹ đạo nghiêng nhiều nhất là 51,9°, nên Gen1 chỉ phủ sóng liên tục giữa vĩ độ 56° Bắc và 56° Nam [1, đ.4, dòng 16; cth.6, dòng 24].
+\item \tb{Alaska}: phần lớn bang này ở trên 56°B nên nằm ngoài vùng phục vụ [1, cth.5, dòng 23].
+\item \tb{Hệ Polar}: 1.292 vệ tinh quỹ đạo cực được cấp phép tháng 2/2026 để phủ vùng vĩ độ cao, với mốc 50\% trước 10/2/2032 và 100\% trước 10/2/2035 [4, cth.8, dòng 30]. Tức là vùng cực chỉ được phục vụ đầy đủ sau nhiều năm nữa.
 \end{itemize}
 
 % =====================================================================
@@ -345,19 +345,19 @@ Nhắc rằng phần đánh giá chủ yếu dựa trên mô phỏng của cấu
 \subsection{Công nghệ — tích hợp theo chiều dọc}
 \tb{Tích hợp theo chiều dọc} (vertical integration): một công ty tự làm hầu hết các khâu thay vì mua của nhà cung cấp khác. Với Amazon Leo:
 \begin{itemize}
-\item Vệ tinh do Amazon tự thiết kế, sản xuất (khoảng 30 vệ tinh/tuần [4, cth.36]).
-\item Liên kết laser 100 Gbps tự thiết kế [6] (slide 8).
-\item Chip Prometheus dùng chung cho thiết bị đầu cuối, vệ tinh, gateway [8] (slide 11).
-\item Ăng-ten mảng pha song công cho người dùng và máy bay [9], [10] (slide 11).
-\item Hạ tầng AWS: gateway nối thẳng vào mạng AWS, có dịch vụ Direct to AWS cho doanh nghiệp [9], [10] (slide 9).
+\item Vệ tinh do Amazon tự thiết kế, sản xuất (khoảng 30 vệ tinh/tuần [4, cth.36, dòng 78]).
+\item Liên kết laser 100 Gbps tự thiết kế [6, dòng 2] (slide 8).
+\item Chip Prometheus dùng chung cho thiết bị đầu cuối, vệ tinh, gateway [8, dòng 20] (slide 11).
+\item Ăng-ten mảng pha song công cho người dùng và máy bay [9, dòng 17]; [10, dòng 8] (slide 11).
+\item Hạ tầng AWS: gateway nối thẳng vào mạng AWS, có dịch vụ Direct to AWS cho doanh nghiệp [9, dòng 24]; [10, dòng 24] (slide 9).
 \end{itemize}
 Lợi thế: tối ưu cả hệ thống, giảm chi phí, không phụ thuộc nhà cung cấp linh kiện.
 
 \subsection{Vận hành bền vững}
 \begin{itemize}
-\item \tb{Tuổi thọ 7 năm}: tuổi thọ sứ mệnh mục tiêu của mỗi vệ tinh [2, đ.9].
-\item \tb{Chủ động né va chạm}: vệ tinh có động cơ Hall và nhiên liệu đủ cho cả sứ mệnh để cơ động khi có nguy cơ va chạm [11].
-\item \tb{Rời quỹ đạo trong vòng 1 năm}: quy trình cuối vòng đời đưa vệ tinh rơi khỏi quỹ đạo trong ≤ 355 ngày [1, đ.31]. \tb{Đã kiểm chứng}: hai vệ tinh nguyên mẫu đã được đưa rời quỹ đạo thành công từ tháng 5/2024 [12].
+\item \tb{Tuổi thọ 7 năm}: tuổi thọ sứ mệnh mục tiêu của mỗi vệ tinh [2, đ.9, dòng 48].
+\item \tb{Chủ động né va chạm}: vệ tinh có động cơ Hall và nhiên liệu đủ cho cả sứ mệnh để cơ động khi có nguy cơ va chạm [11, dòng 12].
+\item \tb{Rời quỹ đạo trong vòng 1 năm}: quy trình cuối vòng đời đưa vệ tinh rơi khỏi quỹ đạo trong ≤ 355 ngày [1, đ.31, dòng 135]; Amazon: \emph{“deorbit satellites within a year of their mission ending”} [11, dòng 15]. \tb{Đã kiểm chứng}: hai vệ tinh nguyên mẫu đã được đưa rời quỹ đạo thành công từ tháng 5/2024 [12, dòng 4, 15].
 \end{itemize}
 
 \subsection{Thách thức chính — tốc độ triển khai}
@@ -376,21 +376,35 @@ Mới đạt 432/1.616 vệ tinh ở mốc 50\% (khoảng 27\%, tự tính), d�
 \addcontentsline{toc}{section}{Danh mục nguồn}
 \small
 \begin{enumerate}[label={[\arabic*]},leftmargin=1cm]
-\item FCC 20-102, Kuiper Order and Authorization, 30/7/2020. \url{https://docs.fcc.gov/public/attachments/FCC-20-102A1.pdf}
-\item FCC DA 23-114, Kuiper Orbital Debris Modification, 08/2/2023. \url{https://docs.fcc.gov/public/attachments/DA-23-114A1_Rcd.pdf}
-\item FCC DA 24-224, Kuiper Modification (3.232 vệ tinh), 08/3/2024. \url{https://docs.fcc.gov/public/attachments/DA-24-224A1.pdf}
-\item FCC DA 26-553, Milestone Waiver, 05/6/2026. \url{https://docs.fcc.gov/public/attachments/DA-26-553A1.pdf}
-\item Amazon, Everything you need to know about Amazon Leo, 11/2025. \url{https://www.aboutamazon.com/news/innovation-at-amazon/what-is-amazon-project-kuiper}
-\item Amazon, Optical mesh network tests, 14/12/2023. \url{https://www.aboutamazon.com/news/innovation-at-amazon/amazon-project-kuiper-oisl-space-laser-december-2023-update}
-\item Amazon, Protoflight mission 100\% success, 16/11/2023. \url{https://www.aboutamazon.com/news/innovation-at-amazon/amazon-project-kuiper-protoflight-mission-november-2023-update}
-\item Amazon, First look at low-cost customer terminals, 14/3/2023. \url{https://www.aboutamazon.com/news/innovation-at-amazon/heres-your-first-look-at-project-kuipers-low-cost-customer-terminals}
-\item Amazon, Leo Ultra antenna \& enterprise preview, 24/11/2025. \url{https://www.aboutamazon.com/news/amazon-leo/amazon-leo-satellite-internet-ultra-pro}
-\item Amazon, Gigabit antenna for commercial aviation, 13/4/2026. \url{https://www.aboutamazon.com/news/amazon-leo/amazon-leo-aviation-antenna-gigabit-wifi}
-\item Amazon, Safe, sustainable operations in space, 05/5/2023. \url{https://www.aboutamazon.com/news/innovation-at-amazon/amazon-project-kuiper-space-safety}
-\item Amazon, Wrap of prototype mission (deorbit), 23/5/2024. \url{https://www.aboutamazon.com/news/innovation-at-amazon/amazon-project-kuiper-deorbit-satellites}
-\item Amazon, Amazon Leo mission updates, cập nhật 9/12/2026. \url{https://www.aboutamazon.com/news/innovation-at-amazon/project-kuiper-satellite-rocket-launch-progress-updates}
-\item Pachler N., del Portillo I., Crawley E., Cameron B., “An Updated Comparison of Four Low Earth Orbit Satellite Constellation Systems to Provide Global Broadband”, IEEE ICC Workshops 2021; số trang theo slide NITRD 19/4/2022. \url{https://www.nitrd.gov/nitrdgroups/images/2022/JET-Nils-Pachler-04192022.pdf}
-\item Amazon, Amazon Leo Technology | Leo Nano, Pro \& Ultra (truy cập 11/12/2026). \url{https://leo.amazon.com/technology}
+\item FCC 20-102, Kuiper Order and Authorization, 30/7/2020. \url{https://docs.fcc.gov/public/attachments/FCC-20-102A1.pdf} \\ \textit{Bản lưu: }\texttt{quote/01\_FCC-20-102.txt}
+
+\item FCC DA 23-114, Kuiper Orbital Debris Modification, 08/2/2023. \url{https://docs.fcc.gov/public/attachments/DA-23-114A1_Rcd.pdf} \\ \textit{Bản lưu: }\texttt{quote/02\_DA-23-114.txt}
+
+\item FCC DA 24-224, Kuiper Modification (3.232 vệ tinh), 08/3/2024. \url{https://docs.fcc.gov/public/attachments/DA-24-224A1.pdf} \\ \textit{Bản lưu: }\texttt{quote/03\_DA-24-224.txt}
+
+\item FCC DA 26-553, Milestone Waiver, 05/6/2026. \url{https://docs.fcc.gov/public/attachments/DA-26-553A1.pdf} \\ \textit{Bản lưu: }\texttt{quote/04\_DA-26-553.txt}
+
+\item Amazon, Everything you need to know about Amazon Leo, 11/2025. \url{https://www.aboutamazon.com/news/innovation-at-amazon/what-is-amazon-project-kuiper} \\ \textit{Bản lưu: }\texttt{quote/05\_what-is-amazon-leo.txt}
+
+\item Amazon, Optical mesh network tests, 14/12/2023. \url{https://www.aboutamazon.com/news/innovation-at-amazon/amazon-project-kuiper-oisl-space-laser-december-2023-update} \\ \textit{Bản lưu: }\texttt{quote/06\_oisl-2023.txt}
+
+\item Amazon, Protoflight mission 100\% success, 16/11/2023. \url{https://www.aboutamazon.com/news/innovation-at-amazon/amazon-project-kuiper-protoflight-mission-november-2023-update} \\ \textit{Bản lưu: }\texttt{quote/07\_protoflight-2023.txt}
+
+\item Amazon, First look at low-cost customer terminals, 14/3/2023. \url{https://www.aboutamazon.com/news/innovation-at-amazon/heres-your-first-look-at-project-kuipers-low-cost-customer-terminals} \\ \textit{Bản lưu: }\texttt{quote/08\_terminals-2023.txt}
+
+\item Amazon, Leo Ultra antenna \& enterprise preview, 24/11/2025. \url{https://www.aboutamazon.com/news/amazon-leo/amazon-leo-satellite-internet-ultra-pro} \\ \textit{Bản lưu: }\texttt{quote/09\_ultra-enterprise-2025.txt}
+
+\item Amazon, Gigabit antenna for commercial aviation, 13/4/2026. \url{https://www.aboutamazon.com/news/amazon-leo/amazon-leo-aviation-antenna-gigabit-wifi} \\ \textit{Bản lưu: }\texttt{quote/10\_aviation-2026.txt}
+
+\item Amazon, Safe, sustainable operations in space, 05/5/2023. \url{https://www.aboutamazon.com/news/innovation-at-amazon/amazon-project-kuiper-space-safety} \\ \textit{Bản lưu: }\texttt{quote/11\_space-safety-2023.txt}
+
+\item Amazon, Wrap of prototype mission (deorbit), 23/5/2024. \url{https://www.aboutamazon.com/news/innovation-at-amazon/amazon-project-kuiper-deorbit-satellites} \\ \textit{Bản lưu: }\texttt{quote/12\_deorbit-2024.txt}
+
+\item Amazon, Amazon Leo mission updates, cập nhật 9/12/2026. \url{https://www.aboutamazon.com/news/innovation-at-amazon/project-kuiper-satellite-rocket-launch-progress-updates} \\ \textit{Bản lưu: }\texttt{quote/13\_mission-updates.txt}
+
+\item Pachler N., del Portillo I., Crawley E., Cameron B., “An Updated Comparison of Four Low Earth Orbit Satellite Constellation Systems to Provide Global Broadband”, IEEE ICC Workshops 2021; số trang theo slide NITRD 19/4/2022. \url{https://www.nitrd.gov/nitrdgroups/images/2022/JET-Nils-Pachler-04192022.pdf} \\ \textit{Bản lưu: }\texttt{quote/14\_Pachler-NITRD-2022.txt}
+
+\item Amazon, Amazon Leo Technology | Leo Nano, Pro \& Ultra (truy cập 11/12/2026). \url{https://leo.amazon.com/technology} \\ \textit{Bản lưu: }\texttt{quote/15\_leo-technology.txt}
 \end{enumerate}
 
 \end{document}
